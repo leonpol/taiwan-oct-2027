@@ -109,13 +109,13 @@
             Taiwan Oct 2027 &mdash; Family Trip Map &amp; Living Guide
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            Tue Oct 5 (06:30 AM) &ndash; Fri Oct 22 (23:30) &bull; 17 Nights &bull; 5 Bases &bull; Hikes &le;800 m &bull; Taipei at the End
+            Tentative Window: Tue Oct 5 (06:30 AM) &ndash; Fri Oct 22 (23:30) &bull; 17 Nights &bull; 5 Bases &bull; Hikes &le;800 m &bull; Taipei at the End
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)]">
-            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
-            Double Ten Oct 9&ndash;11 Sheltered
+            <span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>
+            Tentative Dates &bull; Double Ten Oct 9&ndash;11 Watch
           </span>
           <button id="theme-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium text-[var(--foreground)] hover:bg-[var(--accent)] transition">
             <span id="theme-icon">&#9790;</span>
@@ -129,6 +129,16 @@
         <!-- populated by JS -->
       </nav>
     </header>
+
+    <!-- Global Tentative Dates & Holiday Warning Banner -->
+    <div class="rounded-xl border border-[var(--warning)] bg-[color-mix(in_srgb,var(--warning)_10%,var(--card))] px-4 py-3 text-xs leading-relaxed space-y-1">
+      <div class="font-bold text-[var(--foreground)]">
+        Tentative Flight Dates &amp; October 2027 Holiday Warning (Flights Not Booked Yet)
+      </div>
+      <p class="text-[var(--foreground)]">
+        These <strong>Oct 5 &ndash; Oct 22, 2027 (17-night)</strong> dates are sample flights &mdash; exact dates, base ordering, and daily schedules will be updated once tickets are booked. With North-to-South <strong>Option A</strong> on these sample dates, <strong>Double Ten National Day 3-day weekend (Sat Oct 9 &ndash; Mon Oct 11)</strong> lands on <strong>Sun Moon Lake</strong>: book lakeside lodging early, leave Jiaoxi ~07:30&ndash;08:00 AM Fri Oct 8, cycle early mornings, <strong>skip Hehuanshan (Hwy 14A) on Sat&ndash;Sun Oct 9&ndash;10</strong> (it opens right back up if final flights move Sun Moon Lake onto weekdays!), and drive counter-traffic south on Mon Oct 11 to <strong>100% midweek Alishan</strong>. Sample Fri Oct 22 departure avoids <strong>Retrocession Day (Sat Oct 23 &ndash; Mon Oct 25)</strong>.
+      </p>
+    </div>
 
     <!-- VIEW 1: INTERACTIVE MAP -->
     <div id="view-map" class="space-y-4">
@@ -148,7 +158,7 @@
           <div class="relative w-full bg-[color-mix(in_srgb,var(--chart-2)_6%,var(--card))]">
             <div class="absolute top-3 left-3 z-10 pointer-events-none hidden sm:block">
               <div id="map-route-badge" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--card)_88%,transparent)] border border-[var(--border)] text-[var(--foreground)] backdrop-blur-sm">
-                Option A (Zero Quake Roads) &bull; Taichung HSR Return
+                Option A (Zero Quake Roads) &bull; Zuoying HSR Return (1h35 Train)
               </div>
             </div>
 
@@ -258,17 +268,17 @@
       <!-- Flight Window & Holiday Strategy -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-bold">Flight Window &amp; October 2027 Holiday Strategy</h2>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--sidebar)] border border-[var(--border)] text-[var(--muted-foreground)]">Arrive Tue Oct 5 (06:30) &rarr; Depart Fri Oct 22 (23:30) &bull; 17 Nights</span>
+          <h2 class="text-base sm:text-lg font-bold">Tentative Flight Window &amp; October 2027 Holiday Strategy</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--sidebar)] border border-[var(--border)] text-[var(--muted-foreground)]">Sample: Tue Oct 5 (06:30) &rarr; Fri Oct 22 (23:30) &bull; 17 Nights</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
           <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
             <div class="font-semibold text-[var(--foreground)]">Double Ten Weekend (Sat Oct 9 &ndash; Mon Oct 11)</div>
-            <p class="text-[var(--muted-foreground)]">Oct 10 falls on Sunday, making Mon Oct 11 an official substitute holiday. Both plans transfer early <strong>Fri morning Oct 8 (~08:00 AM)</strong> ahead of the rush, stay parked locally Sat&ndash;Mon, and resume driving quiet <strong>Tue Oct 12</strong>.</p>
+            <p class="text-[var(--muted-foreground)]">Oct 10 falls on Sunday, making Mon Oct 11 a substitute holiday. <strong>Option A</strong> moves early <strong>Fri Oct 8 (~07:30 AM)</strong> to Sun Moon Lake, stays local Sat&ndash;Sun (skipping Hwy 14A/Hehuanshan), then drives <strong>counter-traffic south Mon Oct 11</strong> to 100% midweek Alishan. (<strong>Option B</strong> stays local in Hualien Sat&ndash;Mon.)</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
             <div class="font-semibold text-[var(--foreground)]">Retrocession Day (Oct 23&ndash;25) Avoided</div>
-            <p class="text-[var(--muted-foreground)]">You fly home <strong>Fri Oct 22 at 23:30</strong> via Taipei&rsquo;s 35-min Airport MRT Express&mdash;completely avoiding Friday-evening outbound holiday traffic and the Oct 23&ndash;25 rush.</p>
+            <p class="text-[var(--muted-foreground)]">Sample departure <strong>Fri Oct 22 at 23:30</strong> uses Taipei&rsquo;s 35-min Airport MRT Express&mdash;completely avoiding Friday-evening outbound holiday traffic and the Oct 23&ndash;25 rush. (Try not to fly out Oct 23&ndash;25 when booking!)</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
             <div class="font-semibold text-[var(--foreground)]">06:30 AM Arrival Strategy (Tue Oct 5)</div>
@@ -281,36 +291,36 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <h2 class="text-base sm:text-lg font-bold">Should We Skip the East Coast &amp; Taroko?</h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          Skipping the East Coast in October 2027 is a very strong, stress-free choice for hikers: Taroko&rsquo;s famous inner-gorge trails remain closed through ~2031, and skipping the east removes every quake gate and construction slow zone while freeing up room for <strong>BOTH</strong> Alishan/Tataka <em>and</em> Sun Moon Lake + quiet Monday-morning Hehuanshan (3,000 m+).
+          Skipping the East Coast in October 2027 is a very strong, stress-free choice for hikers: Taroko&rsquo;s famous inner-gorge trails remain closed through ~2031, and skipping the east removes every quake gate and construction slow zone. With a <strong>linear North-to-South Option A flow</strong> (Yilan &rarr; Sun Moon Lake &rarr; Alishan &rarr; Kaohsiung &rarr; Zuoying HSR &rarr; Taipei), you cut ~3 hrs of driving, keep every drive to 2.5&ndash;3.5 hrs, and finish with 3&ndash;4 nights at every base.
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
                 <th class="py-2 pr-3 font-semibold">Factor</th>
-                <th class="py-2 px-3 font-semibold text-[var(--primary)]">Option A: No East Coast (Recommended)</th>
+                <th class="py-2 px-3 font-semibold text-[var(--primary)]">Option A: No East Coast (North-to-South)</th>
                 <th class="py-2 pl-3 font-semibold">Option B: Full Island (With East Coast)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-[var(--card-border)]">
               <tr>
                 <td class="py-2 pr-3 font-medium">Roads &amp; Reliability</td>
-                <td class="py-2 px-3">100% smooth freeways &amp; west/central highways; zero quake gates</td>
+                <td class="py-2 px-3">100% smooth freeways &amp; west/central highways; zero quake gates; linear flow (2.5&ndash;3.5 hrs/drive)</td>
                 <td class="py-2 pl-3">Suhua Hwy slope delays (+45m), Taroko Hwy 8 gates, Matai&rsquo;an 30 km/h bridge</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 font-medium">Hikes (&le;800 m)</td>
-                <td class="py-2 px-3">Yilan + Alishan + Yushan Tataka (2,862 m) + Hehuanshan (3,422 m) + Yangmingshan</td>
+                <td class="py-2 px-3">Yilan + SML (Maolan) + Alishan + Yushan Tataka (2,862 m) + Yangmingshan (+ Hehuanshan if flights shift SML to weekdays)</td>
                 <td class="py-2 pl-3">Yilan + Taroko (Dekalun/Dali) + optional Walami + Alishan/Tataka + Yangmingshan</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 font-medium">Double Ten (Oct 9&ndash;11)</td>
-                <td class="py-2 px-3">Sheltered in Kaohsiung &amp; Tainan; 100% midweek Alishan!</td>
+                <td class="py-2 px-3">Sun Moon Lake (book early, stay local Sat&ndash;Sun, skip Hwy 14A; Mon Oct 11 counter-traffic to 100% midweek Alishan!)</td>
                 <td class="py-2 pl-3">Sheltered in Hualien (Hwy 8 gates usually relaxed); midweek Kaohsiung</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 font-medium">HSR Return</td>
-                <td class="py-2 px-3">Taichung HSR (50 min to Taipei)</td>
+                <td class="py-2 px-3">Kaohsiung Zuoying HSR (1h 35m to Taipei)</td>
                 <td class="py-2 pl-3">Chiayi HSR (1h 25m to Taipei)</td>
               </tr>
               <tr>
@@ -320,6 +330,9 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--border)] text-xs leading-relaxed text-[var(--foreground)]">
+          <strong>Why Sun Moon Lake &amp; Alishan Stay Separate Bases (3 Nights Each):</strong> Although they look close on a map, the winding mountain highway between them (Hwy 21 via Tataka) takes <strong>3&ndash;3.5 hrs each way (6&ndash;7 hrs round-trip)</strong> and closes nightly from <strong>17:30 to 07:00</strong>. Keeping them consecutive avoids exhausting day-trip drives and turns Hwy 21 into one relaxed scenic transfer day.
         </div>
       </div>
 
@@ -365,7 +378,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
         <h2 class="text-base sm:text-lg font-bold">Deep Dive: Is a 3,000 m Hike (Hehuanshan) Moderate or Complex?</h2>
         <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
-          <strong>Verdict:</strong> On the trail itself, Hehuanshan&rsquo;s main day-hike peaks are <strong>non-technical and Easy&ndash;Moderate</strong>, require <strong>no climbing permits</strong>, and climb only <strong>220&ndash;500 m</strong> because Highway 14A drives right up to 3,000&ndash;3,275 m (Wuling Pass). What adds real-world complexity is <strong>thin alpine air, chilly/foggy afternoon weather (5&ndash;12&deg;C), and mountain parking</strong>&mdash;which Option A solves neatly by acclimatizing at Alishan &amp; Sun Moon Lake first and hiking on a quiet <strong>Monday morning (Oct 18)</strong>.
+          <strong>Verdict:</strong> On the trail itself, Hehuanshan&rsquo;s main day-hike peaks are <strong>non-technical and Easy&ndash;Moderate</strong>, require <strong>no climbing permits</strong>, and climb only <strong>220&ndash;500 m</strong> because Highway 14A drives right up to 3,000&ndash;3,275 m (Wuling Pass). What adds real-world complexity is <strong>thin alpine air, chilly/foggy afternoon weather (5&ndash;12&deg;C), and mountain parking</strong>. <strong>Date Warning:</strong> With North-to-South Option A on tentative Oct 5&ndash;22 dates, Sun Moon Lake lands on the Double Ten holiday weekend (Sat Oct 9&ndash;Sun Oct 10), so <strong>skip Hwy 14A on those two days</strong>; if your final flights place Sun Moon Lake on regular weekdays, it becomes an easy ~1.5 hr morning day trip!
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs border-collapse min-w-[560px]">
@@ -444,7 +457,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
           <h2 class="text-base font-bold">Mountain Roads &amp; Post-Earthquake Reference</h2>
           <ul class="space-y-2 text-xs leading-relaxed">
-            <li>&bull; <strong>Option A &mdash; Hwy 21 (Alishan / Tataka &rarr; Sun Moon Lake):</strong> Open daily <strong>07:00&ndash;17:30</strong> (closes nightly). Fast all-freeway backup via Chiayi &rarr; Freeway 3 &rarr; Shuili (~3 hrs) if rainy.</li>
+            <li>&bull; <strong>Option A &mdash; Hwy 21 (Sun Moon Lake &rarr; Tataka / Alishan):</strong> Open daily <strong>07:00&ndash;17:30</strong> (closes nightly &mdash; another reason to keep SML &amp; Alishan as separate bases). Fast Freeway 3 &rarr; Chiayi &rarr; Hwy 18 backup (~3 hrs) if rainy.</li>
             <li>&bull; <strong>Option B &mdash; Taroko Gorge (Restoring through ~2031):</strong> Visitor Center, Dekalun&ndash;Dali Trail, Chongde cliffs, Tianxiang &amp; short Lushui stretches (250&ndash;450 m) are open; Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Eternal Spring Shrine &amp; Zhuilu remain <strong>closed</strong>.</li>
             <li>&bull; <strong>Option B &mdash; Hwy 8 &amp; East Coast Roads:</strong> Hwy 8 normally uses 5 daily traffic gates (often relaxed on Double Ten weekend Oct 9&ndash;11); Suhua Hwy 9 has modern tunnels + daytime slope delays (+45m buffer); Matai&rsquo;an temporary steel bridge has a 30 km/h slow zone; Sanxiantai Arch Bridge closed for renos through ~late 2027.</li>
           </ul>
@@ -467,11 +480,11 @@
           </div>
           <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
             <strong class="block mb-1">One-Way Car Rentals &amp; eTag</strong>
-            Avis, Budget, Chailease &amp; Carplus support TPE pickup and HSR drop-off (Taichung / Chiayi / Zuoying; ~NTD 1,500&ndash;3,000 drop fee). Highway tolls run via automatic <strong>eTag</strong>.
+            Avis, Budget, Chailease &amp; Carplus support TPE pickup and HSR drop-off (Kaohsiung Zuoying HSR for Opts A &amp; C / Chiayi HSR for Opt B; ~NTD 1,500&ndash;3,000 drop fee). Tolls settle via automatic <strong>eTag</strong>.
           </div>
           <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
             <strong class="block mb-1">Booking Windows &amp; Closures</strong>
-            THSR opens <strong>29 days prior</strong>; Alishan Forest Railway <strong>14 days prior</strong>; full Mianyue permit <strong>5&ndash;60 days prior</strong>. Taipei&rsquo;s NPM &amp; Maokong Gondola close Mondays (you&rsquo;re there Tue&ndash;Fri!). Ruifeng Night Market: Tue, Thu&ndash;Sun.
+            Book <strong>Sun Moon Lake (Oct 8&ndash;11 Double Ten)</strong> early once flights lock! THSR opens <strong>29 days prior</strong>; Alishan Forest Railway <strong>14 days prior</strong>; full Mianyue permit <strong>5&ndash;60 days prior</strong>. Taipei&rsquo;s NPM &amp; Maokong Gondola close Mondays (you&rsquo;re there Tue&ndash;Fri!). Ruifeng Night Market: Tue, Thu&ndash;Sun (open Fri!); Tainan Garden: Thu, Sat, Sun (open Sat!).
           </div>
         </div>
       </div>
@@ -717,8 +730,8 @@
         category: 'base',
         lat: 22.6273, lon: 120.3014,
         dx: -18, dy: 12, anchor: 'end',
-        subtitle: 'Base 2 (Opt A) / Base 3–4 (Opts B/C) • Harbor & Markets',
-        driveTime: '~4.5 hrs from Jiaoxi via Freeways 5→3 (Opt A) or ~5–5.5 hrs from Hualien (Opt B)',
+        subtitle: 'Base 4 (Opt A & C) / Base 3 (Opt B) • Harbor & Markets',
+        driveTime: '~2.5–3 hrs south from Alishan via Fenqihu (Opt A) • ~5–5.5 hrs from Hualien (Opt B)',
         tips: [
           'Pier-2 Art Center warehouses, rotating Great Harbor Bridge, 5-min ferry to Cijin Island, Lotus Pond pagodas, and Fo Guang Shan Buddha Museum.',
           'Easy morning wildlife hike up Shoushan (Monkey Mountain) — wild Formosan rock macaques & city views (~2 hrs, ~200 m gain).',
@@ -732,11 +745,11 @@
         category: 'highlight',
         lat: 22.6873, lon: 120.3075,
         dx: -16, dy: -12, anchor: 'end',
-        subtitle: 'Southern THSR Terminus • Option C Car Return',
+        subtitle: 'Option A & C Car Drop-Off → 1h 35m Bullet Train',
         driveTime: '20 min north of downtown Kaohsiung',
         tips: [
           'The "south city" High Speed Rail terminus—1 hr 35 min bullet train straight back to Taipei.',
-          'Best drop-off point if you choose Option C (East Coast + Zuoying HSR).'
+          'Primary car drop-off for Option A (No East Coast, North-to-South) and Option C (East Coast + Zuoying).'
         ]
       },
       tainan: {
@@ -761,7 +774,7 @@
         lat: 23.5050, lon: 120.6945,
         dx: -12, dy: -10, anchor: 'end', labelOnHover: true,
         subtitle: 'Mid-Mountain Railway Bento Lunch Stop',
-        driveTime: '~2 hrs from Kaohsiung (45 min below Alishan)',
+        driveTime: '45 min below Alishan on Hwy 18 (ideal lunch stop on Alishan ↔ Kaohsiung drive)',
         tips: [
           'Historic timber railway town midway up Highway 18—perfect lunch break for railway bentos, fresh mountain wasabi, and a 45-min Fenqi Cedar walk.'
         ]
@@ -773,8 +786,8 @@
         category: 'base',
         lat: 23.5105, lon: 120.8025,
         dx: 18, dy: -8, anchor: 'start',
-        subtitle: 'Base 3 (Opt A) / Base 4 (Opt B) • 2,200 m Cloud Forest',
-        driveTime: '~2.5–3 hrs from Kaohsiung via Hwy 18',
+        subtitle: 'Base 3 (Opt A, Midweek) / Base 4 (Opt B) • 2,200 m Cloud Forest',
+        driveTime: '~3–3.5 hrs south from Sun Moon Lake via Hwy 21 (Opt A) • ~2.5–3 hrs from Kaohsiung (Opt B)',
         hike: { distance: '9–10 km (Mianyue to Br. 13) / 12.6 km (Tefuye)', gain: '~200–250 m / ~530–630 m', duration: '4–5 hrs', difficulty: 'Moderate', permit: 'No (to Bridge 13) / Yes for full 18 km Mianyue' },
         tips: [
           'Ride the early Zhushan Sunrise Train above the sea of clouds and giant 1,000-year-old red cypresses.',
@@ -792,7 +805,7 @@
         subtitle: 'Permit-Free Yushan Panorama Hike + Hwy 21 Pass',
         driveTime: '40 min east of Alishan on Hwy 18',
         hike: { distance: '~10.6 km loop', gain: '~500 m', duration: '4.5–5.5 hrs', difficulty: 'Moderate', permit: 'No' },
-        alert: 'Highway 21 (Tataka → Sun Moon Lake) is open daily 07:00–17:30 (closed nightly). If rainy, take the easy all-freeway backup from Alishan via Chiayi → Freeway 3 → Sun Moon Lake (~3 hrs).',
+        alert: 'Highway 21 (Sun Moon Lake ↔ Tataka / Alishan) is open daily 07:00–17:30 (closed nightly — keep SML & Alishan as separate bases). If rainy on Mon Oct 11, take the Freeway 3 → Chiayi → Hwy 18 backup (~3 hrs).',
         tips: [
           'Climb to 2,862 m past Lulin Observatory with sweeping views of Taiwan’s highest peak, Yushan (Jade Mountain, 3,952 m)—no climbing permit needed.'
         ]
@@ -804,13 +817,14 @@
         category: 'base',
         lat: 23.8580, lon: 120.9160,
         dx: 18, dy: 4, anchor: 'start',
-        subtitle: 'Base 4 (Option A) • Lakeside Cycling & Mountain Gateway',
-        driveTime: '~3.5 hrs from Alishan via Tataka Hwy 21 (07:00–17:30) or ~3 hrs via Freeway 3',
+        subtitle: 'Base 2 (Option A) • Lakeside Cycling & Tea Hills',
+        driveTime: '~3–3.5 hrs south from Jiaoxi via Freeways 5 → 3 → 6',
         hike: { distance: 'Lake Bikeway + Maolan Trail (~6–10 km)', gain: '~200 m', duration: '2–3 hrs', difficulty: 'Easy', permit: 'No' },
+        alert: 'DOUBLE TEN ALERT (Oct 8–11 on tentative dates): Book hotel early, leave Jiaoxi ~07:30–08:00 AM Fri Oct 8, cycle early mornings, and skip Hehuanshan (Hwy 14A) on Sat–Sun Oct 9–10.',
         tips: [
           'Iconic lakeside bikeway (Xiangshan → Shuishe), lake ferry + Sun Moon Lake Ropeway, and Ita Thao Indigenous lakeside market.',
           'Explore historic Checheng timber station on the newly reopened Jiji Railway Line (reopened June 2026).',
-          'Only ~1.5 hrs up quiet Monday-morning Hwy 14A to optional 3,000 m+ Hehuanshan hikes before dropping the car at Taichung HSR.'
+          'Continue south on Hwy 21 via Tataka to Alishan (open 07:00–17:30, ~3–3.5 hrs; keep as separate bases). Optional Hehuanshan (~1.5 hrs up Hwy 14A) opens if final flight dates shift SML to non-holiday weekdays.'
         ]
       },
       chiayi_hsr: {
@@ -835,9 +849,9 @@
         lat: 24.1610, lon: 121.2815,
         dx: -16, dy: -10, anchor: 'end',
         subtitle: 'High-Alpine Peaks Above the Clouds (Western Side)',
-        driveTime: '~1.5 hrs from Sun Moon Lake up Hwy 14A; ~2 hrs west to Taichung HSR',
+        driveTime: '~1.5 hrs from Sun Moon Lake up Hwy 14A (Western Side)',
         hike: { distance: '4–5 km (North Peak) / 5.8 km (East+Main)', gain: '~450–500 m (North) / ~540 m (East+Main)', duration: '3.5–4.5 hrs', difficulty: 'Moderate (non-technical)', permit: 'No' },
-        alert: 'Skip Hehuan West Peak (>1,000 m ups/downs, 8–10 hrs, complex). In Option A you tackle this on a quiet Monday morning (Oct 18) after acclimatizing at Alishan & Sun Moon Lake—start by 07:30–08:00 AM before afternoon fog, and descend west to Taichung HSR (not east down Hwy 8).',
+        alert: 'Skip Hehuan West Peak (>1,000 m ups/downs, 8–10 hrs, complex). DATE WARNING: On tentative Oct 5–22 dates, Sun Moon Lake lands on Double Ten weekend (Oct 9–10) — SKIP Hwy 14A due to holiday gridlock. If final flights shift Sun Moon Lake to regular weekdays, start hiking by 07:30–08:00 AM!',
         tips: [
           'Provincial Hwy 14A drives up to 3,275 m (Wuling Pass), so you walk high alpine ridges without multi-day backpacking.',
           'Bring warm layers (5–12°C in Oct); avoid Saturday/Sunday when trailhead parking fills early.'
@@ -850,10 +864,10 @@
         category: 'highlight',
         lat: 24.1118, lon: 120.6157,
         dx: -16, dy: 4, anchor: 'end',
-        subtitle: 'Option A Car Drop-Off → 50m Bullet Train',
+        subtitle: 'Optional Central THSR Hub → 50m Bullet Train',
         driveTime: '~1h 15m from Sun Moon Lake (or ~2 hrs from Hehuanshan)',
         tips: [
-          'Fastest HSR drop-off point for Option A (No East Coast)—just 50 min by bullet train straight to Taipei Main Station.'
+          'Alternative central drop-off (~1h 15m from Sun Moon Lake); current North-to-South Option A returns the car at Kaohsiung Zuoying HSR instead.'
         ]
       },
       taipei: {
@@ -892,15 +906,15 @@
     const VARIANTS = {
       no_east: {
         id: 'no_east',
-        label: 'Option A: No East Coast (West & Mountains)',
-        badge: 'Option A (Zero Quake Roads) • 17 Nights • Drop Car Taichung HSR (50m Train)',
-        summary: '5 bases • 17 nights (Oct 5–22) • Zero quake roads',
-        activePois: ['tpe','yilan','kavalan','teapot','matcha','taipingshan','kaohsiung','tainan','fenqihu','alishan','tataka','sun_moon_lake','hehuanshan','taichung_hsr','taipei','yangmingshan'],
+        label: 'Option A: No East Coast (North-to-South)',
+        badge: 'Option A (Zero Quake Roads) • 17 Nights • Drop Car Zuoying HSR (1h35 Train)',
+        summary: '5 bases • 17 nights (Tentative Oct 5–22) • Zero quake roads',
+        activePois: ['tpe','yilan','kavalan','teapot','matcha','taipingshan','sun_moon_lake','hehuanshan','tataka','alishan','fenqihu','kaohsiung','tainan','zuoying','taipei','yangmingshan'],
         baseOrder: [
           { id: 'yilan', num: 1, nights: '3 nights (Oct 5–8)' },
-          { id: 'kaohsiung', num: 2, nights: '4 nights (Oct 8–12 • Double Ten)' },
-          { id: 'alishan', num: 3, nights: '3 nights (Oct 12–15)' },
-          { id: 'sun_moon_lake', num: 4, nights: '3 nights (Oct 15–18)' },
+          { id: 'sun_moon_lake', num: 2, nights: '3 nights (Oct 8–11 • Double Ten)' },
+          { id: 'alishan', num: 3, nights: '3 nights (Oct 11–14 • Midweek)' },
+          { id: 'kaohsiung', num: 4, nights: '4 nights (Oct 14–18)' },
           { id: 'taipei', num: 5, nights: '4 nights + Oct 22 (Oct 18–22)' }
         ],
         stops: [
@@ -909,36 +923,37 @@
           { id: 'kavalan', role: 'Kavalan Whisky Distillery', meta: 'Wed Oct 6 • 25 min taxi' },
           { id: 'teapot', role: 'Hike: Teapot Mtn + Jiufen', meta: 'Thu Oct 7 opt • ~480 m gain' },
           { id: 'taipingshan', role: 'Hike: Taipingshan Beech', meta: 'Thu Oct 7 opt • ~400 m gain' },
-          { id: 'kaohsiung', base: 2, role: 'Base 2: Kaohsiung', meta: '4 nights (Oct 8–12) • Double Ten' },
-          { id: 'tainan', role: 'Tainan Day Trip (National Day)', meta: 'Sun Oct 10 • 50 min each way' },
-          { id: 'alishan', base: 3, role: 'Base 3: Alishan Forest', meta: '3 nights (Oct 12–15) • Midweek' },
-          { id: 'tataka', role: 'Hike: Tataka Lulin–Linzhi', meta: 'Thu Oct 14 • ~500 m gain, no permit' },
-          { id: 'sun_moon_lake', base: 4, role: 'Base 4: Sun Moon Lake', meta: '3 nights (Oct 15–18) • Bike & tea' },
-          { id: 'hehuanshan', role: 'Hike: Hehuanshan (3,422 m)', meta: 'Mon Oct 18 AM • Quiet Monday' },
-          { id: 'taichung_hsr', role: 'Return Car at Taichung HSR', meta: 'Mon Oct 18 • 50m train' },
+          { id: 'sun_moon_lake', base: 2, role: 'Base 2: Sun Moon Lake', meta: '3 nights (Oct 8–11) • Double Ten (Book Early!)' },
+          { id: 'hehuanshan', role: 'Optional: Hehuanshan (3,422 m)', meta: 'Skip Oct 9–10 holiday • Open if flights shift' },
+          { id: 'alishan', base: 3, role: 'Base 3: Alishan Forest', meta: '3 nights (Oct 11–14) • 100% Midweek' },
+          { id: 'tataka', role: 'Hike: Tataka Lulin–Linzhi', meta: 'Wed Oct 13 • ~500 m gain, no permit' },
+          { id: 'fenqihu', role: 'Lunch Stop: Fenqihu Old St', meta: 'Thu Oct 14 • On drive to Kaohsiung' },
+          { id: 'kaohsiung', base: 4, role: 'Base 4: Kaohsiung', meta: '4 nights (Oct 14–18) • Harbor & Monkeys' },
+          { id: 'tainan', role: 'Tainan Day Trip', meta: 'Sat Oct 16 • Garden Night Market' },
+          { id: 'zuoying', role: 'Return Car at Zuoying HSR', meta: 'Mon Oct 18 • 1h 35m bullet train' },
           { id: 'taipei', base: 5, role: 'Base 5: Taipei (Car-Free)', meta: '4 nights (Oct 18–22) • 23:30 flight' },
           { id: 'yangmingshan', role: 'Hike: Yangmingshan Volcano', meta: 'Tue Oct 19 • ~450 m gain' }
         ],
         driveCoords: [
           [121.233, 25.078], [121.40, 24.98], [121.62, 24.99], [121.75, 24.89],
           [121.772, 24.828], [121.62, 24.99], [121.38, 24.95], [121.05, 24.75],
-          [120.72, 24.30], [120.66, 23.95], [120.52, 23.55], [120.38, 23.10],
-          [120.34, 22.82], [120.301, 22.627],
-          [120.35, 22.90], [120.42, 23.22], [120.50, 23.40],
-          [120.695, 23.505], [120.803, 23.511], [120.890, 23.487],
-          [120.88, 23.62], [120.86, 23.75], [120.916, 23.858],
-          [120.95, 23.97], [120.75, 24.02], [120.616, 24.112]
+          [120.76, 24.34], [120.70, 24.04], [120.95, 23.97], [120.916, 23.858],
+          [120.86, 23.75], [120.88, 23.62], [120.890, 23.487], [120.803, 23.511],
+          [120.695, 23.505], [120.50, 23.40], [120.42, 23.22], [120.35, 22.90],
+          [120.301, 22.627], [120.308, 22.687]
         ],
         spurCoords: [
           [[121.772, 24.828], [121.692, 24.715]],
           [[121.772, 24.828], [121.84, 24.94], [121.95, 25.02], [121.858, 25.110]],
           [[121.772, 24.828], [121.61, 24.64], [121.536, 24.496]],
-          [[120.301, 22.627], [120.26, 22.84], [120.227, 23.000]],
           [[120.916, 23.858], [120.97, 23.97], [121.163, 24.058], [121.282, 24.161]],
+          [[120.301, 22.627], [120.26, 22.84], [120.227, 23.000]],
           [[121.517, 25.048], [121.553, 25.171]]
         ],
         hsrCoords: [
-          [120.616, 24.112], [120.92, 24.65], [121.215, 25.013], [121.517, 25.048]
+          [120.308, 22.687], [120.286, 22.925], [120.323, 23.460],
+          [120.45, 23.80], [120.616, 24.112], [120.92, 24.65],
+          [121.215, 25.013], [121.517, 25.048]
         ],
         schedule: [
           { base: 'Base 1: Yilan — Jiaoxi Hot Springs (3 Nights • Tue Oct 5 – Fri Oct 8)', badge: '100% Midweek', days: [
@@ -946,22 +961,22 @@
             '<strong>Wed Oct 6 (Kavalan &amp; Chill):</strong> Morning/midday at <strong>Kavalan Whisky Distillery</strong> (20–25 min taxi/Uber; free tour, 18+ DIY blending NTD 1,800, Mr. Brown Caf&eacute; for teens). Afternoon hot springs &amp; <strong>Luodong Night Market</strong>.',
             '<strong>Thu Oct 7 (Big Hike &le;800 m):</strong> Pick one: <strong>Teapot Mtn + Banpingshan Loop</strong> (~480 m gain, 4 hrs) + <strong>Jiufen Old Street</strong>; <em>or</em> <strong>Matcha Mountain</strong> (~770 m gain, 5 hrs); <em>or</em> <strong>Taipingshan Taiwan Beech + Cueifong Lake</strong> (~400 m gain, 5–6 hrs, golden Oct leaves).'
           ]},
-          { base: 'Base 2: Kaohsiung w/ Tainan Day Trip (4 Nights • Fri Oct 8 – Tue Oct 12)', badge: 'Double Ten Sheltered', days: [
-            '<strong>Fri Oct 8 (Transfer):</strong> Leave Jiaoxi ~08:00 AM ahead of holiday rush via Freeways 5 &rarr; 3 south (~4.5 hrs wheel time; optional Lukang lunch stop). Evening at <strong>Pier-2 Art Center</strong> &amp; Great Harbor Bridge.',
-            '<strong>Sat Oct 9 (Harbor &amp; Monkeys):</strong> Morning hike on <strong>Shoushan / Monkey Mountain</strong> (~200 m gain, wild macaques) + 5-min ferry to <strong>Cijin Island</strong> + Lotus Pond + <strong>Ruifeng Night Market</strong>.',
-            '<strong>Sun Oct 10 (Double Ten — Tainan Day Trip):</strong> 50-min drive (or 15-min HSR hop) to Tainan: <strong>Anping Tree House</strong>, restored Chihkan Tower, Shennong St, beef soup, <strong>Garden Night Market</strong> &amp; National Day fireworks/festivities.',
-            '<strong>Mon Oct 11 (Holiday Monday — Open!):</strong> Relaxed day at monumental <strong>Fo Guang Shan Buddha Museum</strong> (40 min drive) or harbor cafés while holiday traffic heads north.'
+          { base: 'Base 2: Sun Moon Lake / Nantou Highlands (3 Nights • Fri Oct 8 – Mon Oct 11)', badge: 'Double Ten — Book Early!', days: [
+            '<strong>Fri Oct 8 (Freeway Transfer ~3–3.5 hrs):</strong> Leave Jiaoxi early (~07:30–08:00 AM) ahead of the holiday rush via Freeways 5 &rarr; 3 &rarr; 6 to Sun Moon Lake. Lakeside check-in &amp; Ita Thao market.',
+            '<strong>Sat Oct 9 (Double Ten Weekend — Start Early &amp; Stay Local):</strong> Ride the <strong>Sun Moon Lake Bikeway</strong> early (~07:30–08:00 AM), ferry + Ropeway, and shaded <strong>Maolan Mountain Tea Trail</strong> (~200 m gain). <em>Skip Hwy 14A / Hehuanshan on Sat&ndash;Sun Oct 9&ndash;10!</em>',
+            '<strong>Sun Oct 10 (Double Ten — Relaxed Local Day):</strong> Explore <strong>Checheng Timber Village</strong> on the reopened Jiji Railway Line, local tea estates, or morning kayaking. <em>(If final flights move Sun Moon Lake to weekdays, swap in Hehuanshan 3,422 m!)</em>'
           ]},
-          { base: 'Base 3: Alishan National Forest (3 Nights • Tue Oct 12 – Fri Oct 15)', badge: '100% Midweek', days: [
-            '<strong>Tue Oct 12 (Up to 2,200 m):</strong> Quiet Tuesday drive up Hwy 18 via <strong>Fenqihu</strong> (railway bento lunch + Fenqi Cedar Trail) &rarr; afternoon <strong>Giant Tree Plank Trails</strong> &amp; Sisters Ponds.',
-            '<strong>Wed Oct 13 (Sunrise + Mianyue Line):</strong> Early <strong>Zhushan Sunrise Train</strong> &rarr; <strong>Mianyue Line</strong> abandoned 1915 railway hike through mossy tunnels (bring headlamps!) &amp; trestle bridges (~200–300 m gain; 4–5 hrs permit-free to Bridge 13, or full 18 km w/ free permit 5–60 days ahead).',
-            '<strong>Thu Oct 14 (Yushan Views — No Permit):</strong> <strong>Tataka Mt. Lulin &amp; Mt. Linzhi Loop</strong> (40 min up Hwy 18; ~10.6 km, ~500 m gain, 4.5–5.5 hrs, 2,862 m max, panoramic views of 3,952 m Yushan!) — or <strong>Tefuye Historic Trail</strong> (~530–630 m gain).'
+          { base: 'Base 3: Alishan National Forest (3 Nights • Mon Oct 11 – Thu Oct 14)', badge: '100% Midweek (Separate Base)', days: [
+            '<strong>Mon Oct 11 (Counter-Traffic Hwy 21 ~3–3.5 hrs):</strong> Drive south via Tataka opposite northbound holiday return traffic (Hwy 21 open 07:00–17:30; fast Freeway 3 &rarr; Chiayi &rarr; Hwy 18 backup ~3 hrs if rainy). Afternoon <strong>Giant Tree Plank Trails</strong> &amp; Sisters Ponds.',
+            '<strong>Tue Oct 12 (Sunrise + Mianyue Line):</strong> Early <strong>Zhushan Sunrise Train</strong> &rarr; <strong>Mianyue Line</strong> abandoned 1915 railway hike through mossy tunnels (bring headlamps!) &amp; trestle bridges (~200–300 m gain; 4–5 hrs permit-free to Bridge 13, or full 18 km w/ free permit 5–60 days ahead).',
+            '<strong>Wed Oct 13 (Yushan Views — No Permit):</strong> <strong>Tataka Mt. Lulin &amp; Mt. Linzhi Loop</strong> (40 min up Hwy 18; ~10.6 km, ~500 m gain, 4.5–5.5 hrs, 2,862 m max, panoramic views of 3,952 m Yushan!) — or <strong>Tefuye Historic Trail</strong> (~530–630 m gain).'
           ]},
-          { base: 'Base 4: Sun Moon Lake / Nantou Highlands (3 Nights • Fri Oct 15 – Mon Oct 18)', badge: 'Lakes &amp; 3,000 m Option', days: [
-            '<strong>Fri Oct 15 (Hwy 21 Parkway):</strong> Drive Alishan &rarr; Tataka &rarr; scenic Hwy 21 (open 07:00–17:30) north to Sun Moon Lake (~3.5 hrs; or ~3 hrs via Freeway 3 if rainy). Evening at Ita Thao market.',
-            '<strong>Sat Oct 16 (Easy Lake &amp; Tea):</strong> Cycle <strong>Sun Moon Lake Bikeway</strong>, ferry + Ropeway, gentle <strong>Maolan Mountain Tea Trail</strong> (~200 m gain).',
-            '<strong>Sun Oct 17 (Timber Rail &amp; Chill):</strong> Explore historic <strong>Checheng Station</strong> on the reopened Jiji Line (or shift up to Cingjing before Hehuanshan).',
-            '<strong>Mon Oct 18 (Quiet Monday 3,000 m + HSR):</strong> Early 06:30 AM drive up empty Monday Hwy 14A to hike <strong>Hehuan North Peak (3,422 m, ~450–500 m gain)</strong> or <strong>East + Main Peak</strong> (or relax lakeside!) &rarr; drive west to <strong>Taichung HSR</strong>, return car, ride 50-min HSR to Taipei.'
+          { base: 'Base 4: Kaohsiung w/ Tainan Day Trip (4 Nights • Thu Oct 14 – Mon Oct 18)', badge: 'Zuoying HSR Return', days: [
+            '<strong>Thu Oct 14 (Downhill via Fenqihu ~2.5–3 hrs):</strong> Stop at <strong>Fenqihu Old Street</strong> for railway bento lunch + Fenqi Cedar Trail &rarr; Freeway 3 south to Kaohsiung. Evening at <strong>Pier-2 Art Center</strong> &amp; Great Harbor Bridge.',
+            '<strong>Fri Oct 15 (Harbor &amp; Monkeys):</strong> Morning hike up <strong>Shoushan / Monkey Mountain</strong> (~200 m gain, wild macaques) + 5-min ferry to <strong>Cijin Island</strong> + Lotus Pond + <strong>Ruifeng Night Market</strong> (open Fri!).',
+            '<strong>Sat Oct 16 (Tainan Day Trip):</strong> 50-min drive (or 15-min HSR hop) to Tainan: <strong>Anping Tree House</strong>, restored Chihkan Tower, Shennong St, beef soup &amp; <strong>Garden Night Market</strong> (open Sat!).',
+            '<strong>Sun Oct 17 (Southern Finale):</strong> Monumental <strong>Fo Guang Shan Buddha Museum</strong> (open Sun) or harbor caf&eacute;s &amp; relaxed evening.',
+            '<strong>Mon Oct 18 (Drop Car Zuoying HSR &rarr; Taipei):</strong> Drive ~20 min north to <strong>Kaohsiung Zuoying HSR</strong>, return car, and ride the <strong>1 hr 35 min bullet train</strong> to Taipei Main.'
           ]},
           { base: 'Base 5: Taipei Car-Free Finale (4 Nights + Full Fri Oct 22 • Mon Oct 18 – Fri Oct 22)', badge: 'Car-Free MRT', days: [
             '<strong>Mon Oct 18 Eve:</strong> Arrive Taipei Main via HSR, check in, neon <strong>Ximending</strong> &amp; <strong>Raohe Night Market</strong>.',
@@ -1129,7 +1144,7 @@
       { id: 'alishan', name: 'Tefuye Historic Trail', region: 'Alishan', dist: '~12.6 km', gain: '~530–630 m', time: '4–5 hrs', diff: 'Moderate', permit: 'No', note: 'Mossy cypress forest, old rail sleepers, Tsou history' },
       { id: 'tataka', name: 'Tataka — Mt. Lulin & Mt. Linzhi Loop', region: 'Yushan NP (Alishan)', dist: '~10.6 km', gain: '~500 m', time: '4.5–5.5 hrs', diff: 'Moderate', permit: 'No', note: '2,862 m ridge past Lulin Observatory; Yushan (3,952 m) views' },
       { id: 'sun_moon_lake', name: 'Sun Moon Lake Bikeway + Maolan Trail', region: 'Sun Moon Lake (Opt A)', dist: '~6–10 km', gain: '~200 m', time: '2–3 hrs', diff: 'Easy', permit: 'No', note: 'Iconic lakeside cycling + shady Assam tea-plantation ridge' },
-      { id: 'hehuanshan', name: 'Hehuan North Peak (or East + Main)', region: 'Cingjing / Central (Opt A)', dist: '~4–5 km', gain: '~450–500 m', time: '3.5–4.5 hrs', diff: 'Moderate', permit: 'No', note: '3,422 m "100 Peaks" summit above a sea of clouds' },
+      { id: 'hehuanshan', name: 'Hehuan North Peak (or East + Main)', region: 'Sun Moon Lake / Hwy 14A (Opt A)', dist: '~4–5 km', gain: '~450–500 m', time: '3.5–4.5 hrs', diff: 'Moderate', permit: 'No', note: '3,422 m summit above clouds (skip Oct 9–10 holiday; open if flights shift)' },
       { id: 'taroko', name: 'Dekalun Trail → Dali Village', region: 'Taroko (Opt B)', dist: '~5.6 km', gain: '~800 m', time: '4–5 hrs', diff: 'Mod–Hard', permit: 'No', note: 'Outside Hwy 8 checkpoints; Truku mountain terrace views' },
       { id: 'walami', name: 'Walami Trail (to Shanfeng / Jiaxin)', region: 'Yuli (Opts B/C)', dist: '~9 km', gain: '~350 m', time: '3–3.5 hrs', diff: 'Easy–Mod', permit: 'No (to 4.5 km)', note: 'Jungle suspension bridges & waterfalls' },
       { id: 'yangmingshan', name: 'Qixingshan → Qingtiangang Grassland', region: 'Yangmingshan (Taipei)', dist: '~6–8 km', gain: '~400–500 m', time: '3.5–5 hrs', diff: 'Moderate', permit: 'No', note: 'Steaming volcanic fumaroles, October silvergrass, buffalo' }
@@ -1144,7 +1159,7 @@
 
     const PAGES = [
       { id: 'map', label: 'Interactive Map' },
-      { id: 'itinerary', label: 'Full Itinerary (Oct 5–22)' },
+      { id: 'itinerary', label: 'Full Itinerary (Tentative Oct 5–22)' },
       { id: 'hikes', label: 'Hikes ≤800 m & 3,000 m' },
       { id: 'tips', label: 'Kavalan, Roads & Tips' }
     ];

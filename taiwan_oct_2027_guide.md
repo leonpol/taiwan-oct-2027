@@ -3,18 +3,25 @@
 > [!NOTE]
 > **How this living document works:** Every tip, route tweak, hike selection, restaurant note, and hotel decision we make together is updated right here in one place. Whenever you're ready, we can export this guide to a Word (`.docx`) file or sync it to a Google Doc.
 >
-> **Interactive Map:** Open [Interactive Taiwan Oct 2027 Map & Website](https://leonpol.github.io/taiwan-oct-2027/) to visually compare **Option A (No East Coast)**, **Option B (With East Coast & Taroko)**, and **Option C (East Coast + Zuoying HSR)** with live coordinates, hike stats, road alerts, and Google Maps links.
+> **Shareable Family Website:** https://leonpol.github.io/taiwan-oct-2027/ (live interactive map + full guide, mobile-friendly for sharing with the whole family!)
+>
+> **Local Interactive Map:** Open [the interactive map](https://leonpol.github.io/taiwan-oct-2027/) to visually compare **Option A (No East Coast)**, **Option B (With East Coast & Taroko)**, and **Option C (East Coast + Zuoying HSR)** with live coordinates, hike stats, road alerts, and Google Maps links.
 
 ---
 
-## 1. Preferences & Flight Window Snapshot (Living Log)
+## 1. Preferences & Tentative Flight Window Snapshot (Living Log)
+
+> [!WARNING]
+> **Tentative Dates & October 2027 Holiday Warning (Flights Not Booked Yet):** This guide currently uses **sample dates (Tue Oct 5 – Fri Oct 22, 2027, 17 nights)**. Once you lock in exact flight tickets, we will adjust exact dates, base order, hotels, and booking reminders around them:
+> * **Watch Double Ten National Day 3-Day Weekend (Sat Oct 9 – Mon Oct 11, 2027):** With North-to-South Option A on these sample dates, **Sun Moon Lake falls on Double Ten weekend (Oct 8–11)** — book lakeside rooms early, leave Jiaoxi early **Fri Oct 8 (~07:30–08:00 AM)**, start lakeside cycling early Sat/Sun, and **skip Hehuanshan (Hwy 14A) on Sat–Sun Oct 9–10** due to holiday parking gridlock. *(Bonus: if your final flight dates shift Sun Moon Lake onto non-holiday weekdays, Hehuanshan 3,422 m opens right back up!)* Driving south to Alishan on Mon Oct 11 runs counter-traffic and gives you **100% midweek Alishan (Tue–Thu)**.
+> * **Watch Taiwan Retrocession Day 3-Day Weekend (Sat Oct 23 – Mon Oct 25, 2027):** The sample **Fri Oct 22 (23:30)** departure via Airport MRT completely avoids this rush; when booking real flights, try not to schedule departures or long highway drives during Oct 23–25.
 
 * **Travelers:** Family of 4 — 2 adults + 2 teenagers (ages 13 & 15)
-* **Flight Window Under Consideration:**
+* **Tentative Flight Window Under Consideration (Not Booked Yet):**
   * **Arrive TPE:** **Tuesday, Oct 5, 2027 (~06:30 AM)**
   * **Depart TPE:** **Friday, Oct 22, 2027 (23:30)**
   * **Total Time on the Ground:** **17 nights / 18 full days**
-* **Sleeping Bases:** Strictly **5 bases** (now **3–4 nights per base** — zero 1- or 2-night hops!)
+* **Sleeping Bases:** Strictly **5 bases** (**3–4 nights per base** — zero 1- or 2-night hops!)
 * **Pace:** Moderate–easy — one main activity/focus per day, minimal daily driving, comfortable with one dedicated transfer day between regions
 * **Hiking Profile:** 4–6 hour day hikes, moderate to hard difficulty, **maximum 800 m elevation gain**
 * **Key Route Choices:**
@@ -27,12 +34,12 @@
 
 ## 2. October 2027 Holiday & Flight-Timing Strategy
 
-Your **Oct 5 – Oct 22, 2027** window actually pairs remarkably well with Taiwan's 2027 holiday calendar—**as long as you anchor your Oct 9–11 weekend smartly**:
+Your tentative **Oct 5 – Oct 22, 2027** window pairs remarkably well with Taiwan's 2027 holiday calendar—**as long as you anchor your Oct 9–11 weekend smartly**:
 
-| Holiday Window | 2027 Dates | Impact on Your Oct 5 – Oct 22 Trip | How Both Itineraries Handle It |
+| Holiday Window | 2027 Dates | Impact on Tentative Oct 5 – Oct 22 Window | How Both Itineraries Handle It |
 | :--- | :--- | :--- | :--- |
-| **National Day (Double Ten) 3-Day Weekend** | **Sat Oct 9 – Mon Oct 11** *(Oct 10 falls on Sunday → Mon Oct 11 is official substitute holiday)* | Heavy southbound/eastbound traffic **Fri Oct 8 afternoon** & **Sat Oct 9 AM**; heavy Taipei-bound return traffic **Mon Oct 11 afternoon**. Mountain hotels & HSR fill up early. | **Move early Fri morning Oct 8 (~08:00 AM)** ahead of the rush, stay parked at **one base for Sat–Mon (Oct 9–11)** using only short local drives, and resume long highway travel on **quiet Tue Oct 12**. |
-| **Bonus: Mon Oct 11 Holiday Openings** | **Mon Oct 11** | Normal Monday closures (museums, attractions) stay **OPEN** on holiday Mondays! Sun Oct 10 evening brings National Day fireworks & events. | Great extra sightseeing flexibility while staying local in Kaohsiung (Option A) or Hualien (Option B). |
+| **National Day (Double Ten) 3-Day Weekend** | **Sat Oct 9 – Mon Oct 11** *(Oct 10 falls on Sunday → Mon Oct 11 is official substitute holiday)* | Heavy southbound/eastbound traffic **Fri Oct 8 afternoon** & **Sat Oct 9 AM**; heavy Taipei-bound return traffic **Mon Oct 11 afternoon**. Mountain hotels & HSR fill up early. | **Option A (North-to-South):** Move early **Fri morning Oct 8 (~07:30–08:00 AM)** to Sun Moon Lake, stay parked locally **Sat–Sun Oct 9–10** (early-morning bikeway/ferry, skip Hwy 14A/Hehuanshan), then drive **counter-traffic south on Mon Oct 11** down Hwy 21 to **100% midweek Alishan (Tue–Thu)**.<br>**Option B (East Coast):** Move early **Fri Oct 8 AM** to Hualien, stay locally **Sat–Mon Oct 9–11**, and drive south quiet **Tue Oct 12**. |
+| **Bonus: Mon Oct 11 Holiday Openings** | **Mon Oct 11** | Normal Monday closures (museums, attractions) stay **OPEN** on holiday Mondays! Sun Oct 10 evening brings National Day fireworks & events. | Great extra sightseeing flexibility at Alishan scenic trails/museums (Option A) or Hualien coastal attractions (Option B) while remaining outside weekday closures. |
 | **Taiwan Retrocession Day 3-Day Weekend** | **Sat Oct 23 – Mon Oct 25** | **Completely avoided!** | You fly out **Fri Oct 22 at 23:30** via the **35-minute Airport MRT**, completely bypassing Friday-evening holiday highway traffic out of Taipei. |
 
 ### Landing Day Strategy: Tue Oct 5 (~06:30 AM Arrival)
@@ -44,27 +51,27 @@ Your **Oct 5 – Oct 22, 2027** window actually pairs remarkably well with Taiwa
 
 ## 3. Should You Skip the East Coast & Taroko? (Option A vs. Option B)
 
-**Short answer: Skipping the East Coast and Taroko in October 2027 is a very smart, low-stress trade-off—especially for serious hikers.** Because Taroko's signature gorge trails (Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Zhuilu Old Road) remain closed through roughly 2031, skipping the East Coast eliminates every single post-quake traffic checkpoint and construction slow zone. Better yet, with **17 nights**, skipping the East Coast lets you combine **BOTH Alishan + Yushan Tataka** *and* **Sun Moon Lake + optional quiet Monday-morning Hehuanshan (3,000 m+)** with **3–4 nights at every base**.
+**Short answer: Skipping the East Coast and Taroko in October 2027 is a very smart, low-stress trade-off—especially for serious hikers.** Because Taroko's signature gorge trails (Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Zhuilu Old Road) remain closed through roughly 2031, skipping the East Coast eliminates every single post-quake traffic checkpoint and construction slow zone. Using a **linear North-to-South Option A flow** (`Yilan → Sun Moon Lake → Alishan → Kaohsiung → Zuoying HSR → Taipei`) cuts **~3 hours of driving** compared to looping south-then-north, keeps every road transfer to a smooth **2.5–3.5 hours**, and combines Yilan, Sun Moon Lake, Alishan + Yushan Tataka, and Kaohsiung/Tainan with **3–4 nights at every base**.
 
-| Factor | Option A: No East Coast (West & Central Mountains) | Option B: Full Island (With East Coast & Taroko) |
+| Factor | Option A: No East Coast (North-to-South West & Mountains) | Option B: Full Island (With East Coast & Taroko) |
 | :--- | :--- | :--- |
-| **Road Reliability & Stress** | **100% smooth freeways & west/central highways**; zero quake checkpoints or rockfall slow zones. | Suhua Hwy daylight slope roadworks (+45 min buffer), Taroko Hwy 8 timed gates, Matai'an Bridge 30 km/h slow zone. |
-| **Hiking Quality (≤800 m)** | **Stronger pure mountain hiking:** Yilan (Teapot / Matcha / Taipingshan) + **Alishan** (Mianyue / Tefuye) + **Yushan Tataka** (Lulin–Linzhi, 2,862 m) + **Hehuanshan 3,000 m+** + Yangmingshan. | Yilan + **Taroko** (Dekalun–Dali / Tianxiang) + optional **Walami Trail** + Alishan + Yushan Tataka + Yangmingshan. |
-| **Double Ten Weekend (Oct 9–11)** | Sheltered in **Kaohsiung & Tainan** (city/ferry/markets; zero mountain gridlock; **100% midweek Alishan**). | Sheltered in **Hualien** (Hwys 8 gates are typically relaxed on Double Ten weekend; **midweek Kaohsiung**, weekend Alishan). |
-| **Car Drop-Off & HSR** | **Taichung HSR** (**50 min** bullet train to Taipei). | **Chiayi HSR** (**1 hr 25 min** bullet train to Taipei). |
+| **Road Reliability & Stress** | **100% smooth freeways & west/central highways; zero quake checkpoints**; linear North-to-South flow (**every drive 2.5–3.5 hrs**, zero backtracking). | Suhua Hwy daylight slope roadworks (+45 min buffer), Taroko Hwy 8 timed gates, Matai'an Bridge 30 km/h slow zone. |
+| **Hiking Quality (≤800 m)** | **Strong mountain lineup:** Yilan (Teapot / Matcha / Taipingshan) + Sun Moon Lake (Maolan) + **Alishan** (Mianyue / Tefuye) + **Yushan Tataka** (Lulin–Linzhi, 2,862 m) + Yangmingshan *(+ optional Hehuanshan 3,422 m if final flights shift SML to weekdays)*. | Yilan + **Taroko** (Dekalun–Dali / Tianxiang) + optional **Walami Trail** + Alishan + Yushan Tataka + Yangmingshan. |
+| **Double Ten Weekend (Oct 9–11)** | **Sun Moon Lake** (book hotel early, stay local Sat–Sun, skip Hwy 14A; **Mon Oct 11 counter-traffic drive to 100% midweek Alishan!**). | Sheltered in **Hualien** (Hwy 8 gates are typically relaxed on Double Ten weekend; **midweek Kaohsiung**, weekend Alishan). |
+| **Car Drop-Off & HSR** | **Kaohsiung Zuoying HSR** (**1 hr 35 min** bullet train to Taipei). | **Chiayi HSR** (**1 hr 25 min** bullet train to Taipei). |
 | **What You Trade Off** | Misses Qingshui Cliffs, East Rift Valley golden rice fields (Chishang), and Hualien's Dongdamen Night Market. | Misses Sun Moon Lake and Hehuanshan's 3,000 m+ alpine ridges. |
 
 ---
 
-## 4. Option A (No East Coast / No Taroko): West & Central Mountains — 17 Nights, 5 Bases
+## 4. Option A (No East Coast / No Taroko): North-to-South West & Mountains — 17 Nights, 5 Bases
 
 ```mermaid
 flowchart LR
     TPE["TPE 06:30 AM (Tue Oct 5)"] --> Yilan["Base 1: Yilan / Jiaoxi (3n, Oct 5-8)"]
-    Yilan --> KHH["Base 2: Kaohsiung + Tainan (4n, Oct 8-12 Double Ten)"]
-    KHH --> Alishan["Base 3: Alishan Forest (3n, Oct 12-15 Midweek)"]
-    Alishan --> SML["Base 4: Sun Moon Lake / Highlands (3n, Oct 15-18)"]
-    SML --> HSR["Taichung HSR (Drop car, 50m train)"]
+    Yilan --> SML["Base 2: Sun Moon Lake (3n, Oct 8-11 Double Ten)"]
+    SML --> Alishan["Base 3: Alishan Forest (3n, Oct 11-14 Midweek)"]
+    Alishan --> KHH["Base 4: Kaohsiung + Tainan (4n, Oct 14-18)"]
+    KHH --> HSR["Zuoying HSR (Drop car, 1h35 train)"]
     HSR --> Taipei["Base 5: Taipei (4n + Fri Oct 22, Car-Free)"]
     Taipei --> Depart["TPE 23:30 (Fri Oct 22)"]
 ```
@@ -79,29 +86,30 @@ flowchart LR
   * *Or* **Matcha Mountain / Shengmu Trail** (10 min from Jiaoxi; 11.2 km RT, ~770 m gain, 4.5–5.5 hrs, mod–hard; reopened Nov 2026).
   * *Or* **Taipingshan National Forest** (~1.5 hrs drive each way; **Taiwan Beech + Cueifong Lake Trail**, ~11.5 km, ~400 m gain, 5–6 hrs — golden October foliage!).
 
-### Base 2: Kaohsiung — with Tainan Day Trip (4 Nights | Fri Oct 8 – Tue Oct 12 | Double Ten Holiday-Proof!)
-* **Fri Oct 8 (Dedicated Freeway Transfer | ~4.5 hrs wheel time):** Depart Jiaoxi **~08:00 AM** ahead of the afternoon holiday rush via smooth Freeways 5 → 3 south (optional easy lunch break in historic **Lukang Old Street** or Chiayi). Evening walk around **Pier-2 Art Center** & the rotating Great Harbor Bridge.
-* **Sat Oct 9 (Kaohsiung Harbor & Monkey Mountain — Zero Long Driving):** Morning boardwalk hike up **Shoushan (Monkey Mountain)** (~2–2.5 hrs, ~200 m gain, wild Formosan rock macaques & port views) + 5-min ferry to **Cijin Island** (lighthouse, tunnel, mango shaved ice) + **Lotus Pond** pagodas + **Ruifeng Night Market** *(open Sat)*.
-* **Sun Oct 10 (Double Ten National Day — Tainan Day Trip | ~50 min drive or 15-min Zuoying HSR hop):** Explore Taiwan's oldest city: **Anping Old Fort & Anping Tree House**, restored **Chihkan Tower**, lantern alleys of **Shennong Street**, beef soup & fruit shaved ice, plus **Garden Night Market** *(open Sun)* and Double Ten evening festivities.
-* **Mon Oct 11 (Holiday Monday — Museums Open!):** Easy day at the monumental **Fo Guang Shan Buddha Museum** (40 min drive) or relaxed harbor café/art time while holiday traffic clears north.
+### Base 2: Sun Moon Lake / Nantou Highlands (3 Nights | Fri Oct 8 – Mon Oct 11 | Double Ten Holiday — Book Early!)
+* **Fri Oct 8 (Freeway Transfer | ~3–3.5 hrs wheel time):** Depart Jiaoxi **early (~07:30–08:00 AM)** ahead of the afternoon holiday rush via smooth Freeways 5 → 3 → 6 straight to **Sun Moon Lake**. Check into your lakeside hotel early and stroll Ita Thao evening food market.
+* **Sat Oct 9 (Double Ten Weekend — Start Early & Stay Local):** Beat day-trippers by cycling the iconic **Sun Moon Lake Bikeway** (Xiangshan Visitor Center → Shuishe) early (~07:30–08:00 AM), take the lake ferry + **Sun Moon Lake Ropeway**, and walk the shaded **Maolan Mountain Tea Trail** (~2 hrs, ~200 m gain). *Skip Hwy 14A / Hehuanshan on Sat–Sun Oct 9–10 due to holiday parking gridlock.*
+* **Sun Oct 10 (Double Ten National Day — Relaxed Local Day):** Explore **Checheng Historic Timber Village** on the newly reopened Jiji Railway Line (reopened June 2026), peaceful tea estates, or morning lakeside kayaking. *(Note: if your final flight dates place Sun Moon Lake on non-holiday weekdays, swap in an early-morning **Hehuanshan 3,422 m** day trip up Hwy 14A!)*
 
-### Base 3: Alishan National Forest (3 Nights | Tue Oct 12 – Fri Oct 15 | 100% Midweek!)
-* **Tue Oct 12 (Up into the Cloud Forest | ~2.5–3 hrs drive):** Quiet Tuesday drive up Highway 18, stopping in **Fenqihu** for railway bento lunch & a 45-min walk on the **Fenqi Cedar Trail**. Continue 45 min up to Alishan/Shizhuo and stroll the misty **Giant Tree Plank Trails** & Sisters Ponds.
-* **Wed Oct 13 (Sunrise Train + Mianyue Line):** Early **Zhushan Sunrise Train** over the sea of clouds, then hike the **Mianyue Line (Sleeping Moon Line)**—an abandoned 1915 forest railway through mossy tunnels (bring headlamps!) and elevated trestle bridges (~200–300 m gain; **4–5 hrs permit-free** to Bridge 13 including the dramatic collapsed tunnel, OR full 18 km with free permit applied 5–60 days ahead).
-* **Thu Oct 14 (Yushan Panorama Hike — No Climbing Permit Needed!):**
-  * **Tataka — Mt. Lulin & Mt. Linzhi Loop (Yushan National Park)** (40 min east up Hwy 18; ~10.6 km loop, ~500 m gain, 4.5–5.5 hrs, moderate, **no permit needed**). Reaches 2,862 m past Lulin Observatory with jaw-dropping close-up views of Taiwan's highest peak, **Yushan (3,952 m)**!
+### Base 3: Alishan National Forest (3 Nights | Mon Oct 11 – Thu Oct 14 | 100% Midweek!)
+* **Mon Oct 11 (Counter-Traffic Mountain Parkway | ~3–3.5 hrs drive):** Drive **south** down scenic **Highway 21 (New Central Cross-Island Hwy)** via Tataka to Alishan—moving *opposite* the heavy northbound holiday return traffic! *(Note: Hwy 21 Caopingtou–Tataka is open daily **07:00–17:30**; if weather is rainy, take the fast Freeway 3 → Chiayi → Hwy 18 backup in ~3 hrs.)* Afternoon misty stroll on the **Giant Tree Plank Trails** & Sisters Ponds as holiday crowds depart.
+* **Tue Oct 12 (Quiet Midweek Sunrise + Mianyue Line):** Early **Zhushan Sunrise Train** over the sea of clouds, then hike the **Mianyue Line (Sleeping Moon Line)**—an abandoned 1915 forest railway through mossy tunnels (bring headlamps!) and elevated trestle bridges (~200–300 m gain; **4–5 hrs permit-free** to Bridge 13 including the dramatic collapsed tunnel, OR full 18 km with free permit applied 5–60 days ahead).
+* **Wed Oct 13 (Yushan Panorama Hike — No Climbing Permit Needed!):**
+  * **Tataka — Mt. Lulin & Mt. Linzhi Loop (Yushan National Park)** (40 min east on Hwy 18; ~10.6 km loop, ~500 m gain, 4.5–5.5 hrs, moderate, **no permit needed**). Reaches 2,862 m past Lulin Observatory with jaw-dropping close-up views of Taiwan's highest peak, **Yushan (3,952 m)**!
   * *Alternative:* **Tefuye Historic Trail** (~12.6 km RT from Zizhong, ~530–630 m gain, 4–5 hrs, permit-free mossy cypress & old rail sleepers), or a relaxed Shizhuo oolong-tea village walk.
 
-### Base 4: Sun Moon Lake / Nantou Highlands (3 Nights | Fri Oct 15 – Mon Oct 18)
-* **Fri Oct 15 (Mountain Parkway Transfer | ~3.5 hrs drive):** Drive Alishan → Tataka → scenic **Highway 21 (New Central Cross-Island Hwy)** straight north to **Sun Moon Lake** *(note: Hwy 21 Caopingtou–Tataka is open daily **07:00–17:30**; if weather is rainy, take the fast all-freeway backup via Chiayi → Freeway 3 → Shuili in ~3 hrs)*. Evening stroll at Ita Thao lakeside food market.
-* **Sat Oct 16 (Easy Lake & Tea Day — Skip Mountain Hwy 14A on Saturday!):** Cycle the world-famous **Sun Moon Lake Bikeway** (Xiangshan Visitor Center → Shuishe), take the lake ferry + **Sun Moon Lake Ropeway**, and add the gentle **Maolan Mountain Tea Trail** (~2 hrs, ~200 m gain).
-* **Sun Oct 17 (Relaxed Heritage or Pre-Acclimatization):** Ride or explore **Checheng Historic Timber Village** on the newly reopened Jiji Railway Line (reopened June 2026) and local tea estates—OR move up to Cingjing if staying higher before Hehuanshan.
-* **Mon Oct 18 (Quiet Monday Morning 3,000 m Option → Taichung HSR → Taipei):**
-  * Leave Sun Moon Lake early (**~06:30 AM**, 1.5 hr drive up empty Monday-morning Highway 14A) to hike **Hehuan North Peak (3,422 m, ~450–500 m gain, 3.5–4.5 hrs)** or **East + Main Peak (~540 m gain, 4 hrs)** — zero permits required! *(Or skip the 3,000 m climb and enjoy a slow lakeside morning instead.)*
-  * Drive **~2 hrs west** (or 1 hr 15 min from Sun Moon Lake) down Freeway 6 to **Taichung HSR Station**, **return the rental car**, and ride the **50-minute bullet train** to Taipei.
+> [!NOTE]
+> **Why Sun Moon Lake & Alishan Stay Separate Bases (3 Nights Each):** Although they look close on a map, the winding mountain highway between them (Hwy 21 via Tataka) takes **3–3.5 hrs each way (6–7 hrs round-trip)** and closes nightly from **17:30 to 07:00**. Combining them into a single base would make Alishan's sunrise train or a 4–5 hr hike impractical as a day trip; staying at both consecutively turns Hwy 21 into one relaxed scenic transfer day.
+
+### Base 4: Kaohsiung — with Tainan Day Trip (4 Nights | Thu Oct 14 – Mon Oct 18 | Zuoying HSR Return)
+* **Thu Oct 14 (Downhill via Fenqihu | ~2.5–3 hrs total drive):** Drive down Highway 18, stopping at **Fenqihu Old Street** for classic railway bento lunch & a 45-min walk on the **Fenqi Cedar Trail**, then cruise Freeway 3 south to Kaohsiung. Evening walk around **Pier-2 Art Center** & the rotating Great Harbor Bridge.
+* **Fri Oct 15 (Kaohsiung Harbor & Monkey Mountain):** Morning boardwalk hike up **Shoushan (Monkey Mountain)** (~2–2.5 hrs, ~200 m gain, wild Formosan rock macaques & port views) + 5-min ferry to **Cijin Island** (lighthouse, tunnel, mango shaved ice) + **Lotus Pond** pagodas + **Ruifeng Night Market** *(open Fri!)*.
+* **Sat Oct 16 (Tainan Day Trip | ~50 min drive or 15-min Zuoying HSR hop):** Explore Taiwan's oldest city: **Anping Old Fort & Anping Tree House**, restored **Chihkan Tower**, lantern alleys of **Shennong Street**, beef soup & fruit shaved ice, plus **Garden Night Market** *(open Sat!)*.
+* **Sun Oct 17 (Relaxed Southern Finale):** Visit the monumental **Fo Guang Shan Buddha Museum** (40 min drive, open Sun) or enjoy waterfront cafés and harbor shopping before a farewell southern night market dinner.
+* **Mon Oct 18 (Drop Car at Zuoying HSR → Bullet Train to Taipei):** Drive ~20 min north to **Kaohsiung Zuoying HSR Station**, **return the rental car**, and ride the **1 hr 35 min bullet train** straight to Taipei Main Station.
 
 ### Base 5: Taipei (4 Nights + Full Final Day | Mon Oct 18 – Fri Oct 22, 23:30 Flight — Car-Free)
-* **Mon Oct 18 (Evening Arrival):** Check into your Taipei hotel (MRT-connected, e.g., Zhongshan, Ximen, or Da'an), explore neon **Ximending** (teens' favorite) & **Raohe Night Market**.
+* **Mon Oct 18 (Afternoon/Evening Arrival):** Check into your Taipei hotel (MRT-connected, e.g., Zhongshan, Ximen, or Da'an), explore neon **Ximending** (teens' favorite) & **Raohe Night Market**.
 * **Tue Oct 19 (Volcanic Silvergrass Hike):** MRT + park bus to Yangmingshan for **Qixingshan (1,120 m) → Qingtiangang Grassland** (~6–8 km, ~400–500 m gain, 3.5–5 hrs, moderate — steaming sulfur fumaroles, **peak October silvergrass**, grazing water buffalo). Evening at **Ningxia Night Market**.
 * **Wed Oct 20 (Historic Taipei & Skyline):** **Dadaocheng / Dihua Street**, Longshan Temple, Chiang Kai-shek Memorial Hall, **Taipei 101** & 25-min sunset climb up **Elephant Mountain**.
 * **Thu Oct 21 (Tea Hills & Museums — Everything Open!):** **Maokong Gondola** tea-village walk *(open Tue–Sun)* and/or **National Palace Museum** *(open Tue–Sun)* + **Din Tai Fung** farewell soup-dumpling feast.
@@ -142,7 +150,7 @@ flowchart LR
 * **Base 5: Taipei (4 Nights + Full Final Day | Mon Oct 18 – Fri Oct 22, 23:30 Flight — Car-Free):** Identical to Option A!
 
 > [!TIP]
-> **Option C (East Coast + Zuoying HSR Return, No Alishan):** If you want East Coast & Taroko *with shorter driving days* and prefer dropping the car at **Kaohsiung Zuoying HSR**, split the south cleanly across 5 bases: **Yilan (3n, Oct 5–8)** → **Hualien (3n, Oct 8–11)** → **Taitung/Chishang (3n, Oct 11–14 — Walami Trail + Dulan surf)** → **Kaohsiung w/ Tainan (4n, Oct 14–18, drop car Zuoying HSR 1h35 to Taipei)** → **Taipei (4n + Oct 22, Oct 18–22)**. Shown as the 3rd tab on [Interactive Taiwan Oct 2027 Map & Website](https://leonpol.github.io/taiwan-oct-2027/).
+> **Option C (East Coast + Zuoying HSR Return, No Alishan):** If you want East Coast & Taroko *with shorter driving days* and prefer dropping the car at **Kaohsiung Zuoying HSR**, split the south cleanly across 5 bases: **Yilan (3n, Oct 5–8)** → **Hualien (3n, Oct 8–11)** → **Taitung/Chishang (3n, Oct 11–14 — Walami Trail + Dulan surf)** → **Kaohsiung w/ Tainan (4n, Oct 14–18, drop car Zuoying HSR 1h35 to Taipei)** → **Taipei (4n + Oct 22, Oct 18–22)**. Shown as the 3rd tab on [the interactive map](https://leonpol.github.io/taiwan-oct-2027/).
 
 ---
 
@@ -157,7 +165,7 @@ flowchart LR
 | **Tefuye Historic Trail** | Alishan | ~12.6 km | ~530–630 m | 4–5 hrs | Moderate | No | Mossy cypress forest, old rail sleepers, Tsou history |
 | **Tataka — Mt. Lulin & Mt. Linzhi Loop** | Yushan NP (from Alishan) | ~10.6 km | ~500 m | 4.5–5.5 hrs | Moderate | No | 2,862 m ridge past Lulin Observatory; Yushan (3,952 m) views |
 | **Sun Moon Lake Bikeway + Maolan Trail** | Sun Moon Lake (Opt A) | ~6–10 km | ~200 m | 2–3 hrs | Easy | No | Iconic lakeside cycling + shady Assam tea-plantation ridge |
-| **Hehuan North Peak** *(or East+Main)* | Cingjing / Central (Opt A) | ~4–5 km | ~450–500 m | 3.5–4.5 hrs | Moderate | No | 3,422 m "100 Peaks" summit above a sea of clouds |
+| **Hehuan North Peak** *(or East+Main)* | Sun Moon Lake / Hwy 14A (Opt A, non-holiday weekdays) | ~4–5 km | ~450–500 m | 3.5–4.5 hrs | Moderate | No | 3,422 m "100 Peaks" summit above clouds *(skip Sat–Sun Oct 9–10 holiday)* |
 | **Dekalun Trail → Dali Village** | Taroko (Opt B) | ~5.6 km | ~800 m | 4–5 hrs | Mod–Hard | No | Outside Hwy 8 checkpoints; Truku mountain terrace views |
 | **Walami Trail (to Shanfeng / Jiaxin)** | Yuli (Opt B / Opt C) | ~9 km | ~350 m | 3–3.5 hrs | Easy–Mod | No | Jungle suspension bridges & waterfalls (no permit to 4.5 km) |
 | **Qixingshan → Qingtiangang** | Yangmingshan (Taipei) | ~6–8 km | ~400–500 m | 3.5–5 hrs | Moderate | No | Steaming volcanic fumaroles, October silvergrass, buffalo |
@@ -175,10 +183,10 @@ flowchart LR
 | **Hehuan North Peak** | 3,422 m | ~4–5 km | ~450–500 m | 3.5–4.5 hrs | Moderate | Steep rocky first 1 km, then an unforgettable open alpine ridge |
 | **Hehuan West Peak** | 3,145 m | ~13.4 km | >1,000 m (ups/downs) | 8–10 hrs | **Hard / Complex** | **Skip** — exceeds your 800 m gain and 4–6 hr limits |
 
-### Why Option A Makes Hehuanshan Super Smooth
-* **No backpacking or permits:** Highway 14A drives straight up to **3,000–3,275 m (Wuling Pass)**—zero ropes, zero permits.
-* **Acclimatization already done:** After 3 nights in Alishan (2,200 m) and 3 nights around Sun Moon Lake / Nantou, your bodies adapt much more easily to 3,400 m.
-* **Quiet Monday morning advantage (Mon Oct 18):** Normally Hwy 14A trailhead parking fills by 7:00 AM on weekends. Doing it on a **Monday morning** lets you hike peacefully and descend west down Freeway 6 to **Taichung HSR** in ~2 hrs without touching earthquake-controlled Hwy 8.
+### How Hehuanshan Fits Into Option A (Date Warning!)
+* **No backpacking or permits:** Highway 14A drives straight up to **3,000–3,275 m (Wuling Pass)**—zero ropes, zero permits, and zero Hwy 8 Taroko checkpoints needed.
+* **Watch Double Ten Holiday Gridlock (Sat Oct 9 – Sun Oct 10 on tentative dates):** In the North-to-South Option A flow using sample dates **Oct 5–22**, Sun Moon Lake lands right on the Double Ten 3-day weekend (**Oct 8–11**). Normally Hwy 14A parking fills before 06:30–07:00 AM on holiday weekends, so **skip Hwy 14A / Hehuanshan on Sat–Sun Oct 9–10** and enjoy early-morning lakeside trails instead.
+* **Weekday Bonus if Final Flights Shift:** If your final booked flight dates place Sun Moon Lake on **regular non-holiday weekdays**, Hehuanshan opens right back up as an easy **~1.5-hour early-morning drive** up quiet Hwy 14A from Sun Moon Lake!
 * **Alpine weather rule:** Start hiking by **07:30–08:00 AM** before afternoon fog rolls in, and pack windproof warm layers (5–12°C on the ridge in October).
 
 ---
@@ -201,7 +209,7 @@ flowchart LR
 Use this verified baseline (checked late 2026) and re-confirm right before departure:
 
 * **Option A (West & Central Mountains) Mountain Road Note:**
-  * **Highway 21 (Alishan / Tataka → Sun Moon Lake):** Open daily **07:00–17:30** (Caopingtou–Tataka section closes nightly 17:30–07:00; check `ysnp.gov.tw` for any daytime construction windows). If heavy rain hits, skip Hwy 21 and take the fast all-freeway route via Chiayi → Freeway 3 → Shuili (~3 hrs).
+  * **Highway 21 (Sun Moon Lake → Tataka / Alishan):** Open daily **07:00–17:30** (Caopingtou–Tataka section closes nightly 17:30–07:00; check `ysnp.gov.tw` for any daytime construction windows — another reason to keep Sun Moon Lake and Alishan as separate bases). If heavy rain hits on transfer day, skip Hwy 21 and take the fast all-freeway backup via Freeway 3 → Chiayi → Hwy 18 (~3 hrs).
 * **Option B / Option C (East Coast & Taroko) Road Notes:**
   * **Taroko National Park (Restoration through ~2031):** Visitor Center, Dekalun–Dali Trail, Chongde / Qingshui Cliffs first platform, Tianxiang, and short Lushui stretches (250–450 m) are open; Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Eternal Spring Shrine, Buluowan, and Zhuilu Old Road remain **closed**.
   * **Highway 8 (Taroko Entrance ↔ Tianxiang):** Regular days have **5 scheduled traffic-release windows** (06:30–08:00, 10:00–10:05, 12:00–13:00, 15:00–15:05, 17:00–18:00; closed nightly 18:30–06:30). During **Double Ten holiday weekend (Oct 9–11)**, daytime construction gates are typically relaxed to continuous 06:30–18:00 two-way traffic—always verify on `taroko.gov.tw`.
@@ -217,16 +225,17 @@ Use this verified baseline (checked late 2026) and re-confirm right before depar
 
 ---
 
-## 10. Practical Road-Trip Checklist (Oct 5 – Oct 22, 2027)
+## 10. Practical Road-Trip Checklist (Tentative Oct 5 – Oct 22, 2027)
 
 * **Driving Documents (Check Reciprocity Early):**
   * Taiwan recognizes foreign International Driving Permits strictly on a **country-by-country reciprocity basis**. Verify your home country on Taiwan's Highway Bureau list before booking, and carry your **original home driver's license + official IDP (issued at home before departure) + passport**.
 * **One-Way Rentals & Tolls:**
-  * Major agencies (**Avis, Budget, Chailease, Carplus**) allow TPE Airport pickup and **Taichung HSR / Chiayi HSR / Kaohsiung Zuoying HSR** drop-off (typical one-way fee ~NTD 1,500–3,000). Highway tolls run automatically via **eTag** and settle upon return.
+  * Major agencies (**Avis, Budget, Chailease, Carplus**) allow TPE Airport pickup and **Kaohsiung Zuoying HSR** (primary return for Options A & C) or **Chiayi HSR** (Option B) drop-off (typical one-way fee ~NTD 1,500–3,000). Highway tolls run automatically via **eTag** and settle upon return.
 * **Advance Booking Windows:**
-  * **Taiwan High Speed Rail (THSR):** Opens **29 days prior** (Mon Oct 18 return is an easy mid-morning/afternoon train!).
+  * **Double Ten Hotels First (Once Flights Lock):** If final flights keep **Oct 8–11** in the trip, book **Sun Moon Lake** (Option A) or **Hualien** (Option B) rooms immediately before domestic holiday demand sells out lakeside/oceanfront stays.
+  * **Taiwan High Speed Rail (THSR):** Opens **29 days prior** (Mon Oct 18 return from Zuoying HSR is 1 hr 35 min!).
   * **Alishan Lodging & Sunrise Train:** Book midweek Alishan hotels early once flights are locked; forest railway tickets typically open **14 days prior** (full Mianyue Line permits open **5–60 days prior**).
 * **Weekly & Renovation Notes:**
   * **Taipei Mondays:** National Palace Museum & Maokong Gondola close on regular Mondays (you're in Taipei Mon Oct 18 eve through Fri Oct 22, so Tue–Thu avoids Monday closures cleanly!).
   * **Beitou:** Beitou Public Hot Spring & Hot Spring Museum have had extended 2026–2027 renovations; use a private hot-spring resort if soaking near Taipei, or enjoy Jiaoxi's abundant hot springs on Days 1–3.
-  * **Southern Night Markets:** Kaohsiung **Ruifeng** (Tue, Thu–Sun); Tainan **Garden** (Thu, Sat, Sun) and **Dadong** (Mon, Tue, Fri).
+  * **Southern Night Markets:** Kaohsiung **Ruifeng** (Tue, Thu–Sun — open Fri Oct 15 in Option A!); Tainan **Garden** (Thu, Sat, Sun — open Sat Oct 16 in Option A!) and **Dadong** (Mon, Tue, Fri).
