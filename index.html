@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taiwan October 2027 — Family Trip Map &amp; Living Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #e2e8f0;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0d9488;
+      --chart-2: #2563eb;
+      --chart-3: #16a34a;
+      --chart-4: #d97706;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --sidebar: #1e293b;
+      --border: #334155;
+      --card-border: #1f2937;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --secondary: #1e293b;
+      --secondary-foreground: #f8fafc;
+      --accent: #1e293b;
+      --link: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #2dd4bf;
+      --chart-2: #60a5fa;
+      --chart-3: #4ade80;
+      --chart-4: #fbbf24;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .svg-halo {
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .county-path {
+      fill: color-mix(in srgb, var(--foreground) 7%, var(--card));
+      stroke: var(--border);
+      stroke-width: 0.9;
+      transition: fill 150ms ease;
+    }
+    .county-path:hover {
+      fill: color-mix(in srgb, var(--primary) 16%, var(--card));
+    }
+    .map-canvas {
+      touch-action: none;
+      user-select: none;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.85; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tw2027_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            Taiwan Oct 2027 &mdash; Family Trip Map &amp; Living Guide
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Tue Oct 5 (06:30 AM) &ndash; Fri Oct 22 (23:30) &bull; 17 Nights &bull; 5 Bases &bull; Hikes &le;800 m &bull; Taipei at the End
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            Double Ten Oct 9&ndash;11 Sheltered
+          </span>
+          <button id="theme-toggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium text-[var(--foreground)] hover:bg-[var(--accent)] transition">
+            <span id="theme-icon">&#9790;</span>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Page View Switcher -->
+      <nav id="page-nav" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)]" aria-label="Main sections">
+        <!-- populated by JS -->
+      </nav>
+    </header>
+
+    <!-- VIEW 1: INTERACTIVE MAP -->
+    <div id="view-map" class="space-y-4">
+      <!-- Map Filter Toolbar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div id="route-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0" role="tablist" aria-label="Route variants">
+          <!-- populated by JS -->
+        </div>
+        <div id="layer-pills" class="flex flex-wrap items-center gap-1.5" aria-label="Map layers">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Two-Column Map + Inspector -->
+      <main class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_380px] gap-4 items-start">
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="relative w-full bg-[color-mix(in_srgb,var(--chart-2)_6%,var(--card))]">
+            <div class="absolute top-3 left-3 z-10 pointer-events-none hidden sm:block">
+              <div id="map-route-badge" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--card)_88%,transparent)] border border-[var(--border)] text-[var(--foreground)] backdrop-blur-sm">
+                Option A (Zero Quake Roads) &bull; Taichung HSR Return
+              </div>
+            </div>
+
+            <div class="absolute top-3 right-3 z-10 flex items-center gap-1 bg-[color-mix(in_srgb,var(--card)_92%,transparent)] border border-[var(--border)] rounded-lg p-1 backdrop-blur-sm">
+              <button id="zoom-in" type="button" title="Zoom in" class="px-2.5 py-1 text-xs font-semibold rounded hover:bg-[var(--accent)] text-[var(--foreground)] transition">+</button>
+              <button id="zoom-out" type="button" title="Zoom out" class="px-2.5 py-1 text-xs font-semibold rounded hover:bg-[var(--accent)] text-[var(--foreground)] transition">&minus;</button>
+              <button id="zoom-north" type="button" title="Focus Northern Taiwan (Taipei, Yilan, Kavalan)" class="px-2 py-1 text-xs font-medium rounded hover:bg-[var(--accent)] text-[var(--foreground)] transition">Focus North</button>
+              <button id="zoom-reset" type="button" title="Reset full island view" class="px-2 py-1 text-xs font-medium rounded hover:bg-[var(--accent)] text-[var(--muted-foreground)] transition">Reset</button>
+            </div>
+
+            <div id="county-hover" class="absolute bottom-3 left-3 z-10 pointer-events-none text-xs px-2 py-1 rounded bg-[color-mix(in_srgb,var(--card)_88%,transparent)] border border-[var(--border)] text-[var(--muted-foreground)] opacity-0 transition-opacity"></div>
+
+            <svg id="taiwan-map" viewBox="0 0 560 860" class="w-full h-auto max-h-[76vh] map-canvas block" role="img" aria-label="Interactive map of Taiwan October 2027 family trip">
+              <defs>
+                <marker id="arrow-drive" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+                  <path d="M 1 2 L 8 5 L 1 8 z" fill="var(--chart-1)"></path>
+                </marker>
+              </defs>
+              <g id="layer-grid">
+                <line x1="20" y1="132.1" x2="540" y2="132.1" stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.55" />
+                <text x="34" y="126" font-size="12" fill="var(--muted-foreground)" opacity="0.7">25&deg;N</text>
+                <line x1="20" y1="344.9" x2="540" y2="344.9" stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.55" />
+                <text x="34" y="339" font-size="12" fill="var(--muted-foreground)" opacity="0.7">24&deg;N</text>
+                <line x1="20" y1="451.3" x2="540" y2="451.3" stroke="var(--warning)" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.45" />
+                <text x="34" y="445" font-size="12" fill="var(--muted-foreground)" opacity="0.75">23.5&deg;N Tropic of Cancer</text>
+                <line x1="20" y1="557.7" x2="540" y2="557.7" stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.55" />
+                <text x="34" y="552" font-size="12" fill="var(--muted-foreground)" opacity="0.7">23&deg;N</text>
+                <line x1="20" y1="770.4" x2="540" y2="770.4" stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.55" />
+                <text x="34" y="764" font-size="12" fill="var(--muted-foreground)" opacity="0.7">22&deg;N</text>
+
+                <text x="78" y="255" font-size="13" font-weight="600" letter-spacing="1.5" fill="var(--muted-foreground)" opacity="0.55">TAIWAN STRAIT</text>
+                <text x="415" y="475" font-size="13" font-weight="600" letter-spacing="1.5" fill="var(--muted-foreground)" opacity="0.55">PACIFIC</text>
+                <text x="418" y="492" font-size="13" font-weight="600" letter-spacing="1.5" fill="var(--muted-foreground)" opacity="0.55">OCEAN</text>
+
+                <g transform="translate(508, 760)" opacity="0.8">
+                  <circle cx="0" cy="0" r="18" fill="color-mix(in srgb, var(--card) 80%, transparent)" stroke="var(--border)" stroke-width="1" />
+                  <polygon points="0,-13 4,2 0,-1 -4,2" fill="var(--foreground)" />
+                  <polygon points="0,13 4,2 0,4 -4,2" fill="var(--muted-foreground)" opacity="0.45" />
+                  <text x="0" y="-22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">N</text>
+                </g>
+
+                <g transform="translate(415, 822)">
+                  <line x1="0" y1="0" x2="96" y2="0" stroke="var(--foreground)" stroke-width="2" />
+                  <line x1="0" y1="-4" x2="0" y2="4" stroke="var(--foreground)" stroke-width="2" />
+                  <line x1="48" y1="-3" x2="48" y2="3" stroke="var(--foreground)" stroke-width="1.5" />
+                  <line x1="96" y1="-4" x2="96" y2="4" stroke="var(--foreground)" stroke-width="2" />
+                  <text x="48" y="-8" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)" class="svg-halo">50 km</text>
+                </g>
+              </g>
+              <g id="layer-counties"></g>
+              <g id="layer-terrain" pointer-events="none">
+                <text x="292" y="388" transform="rotate(-69 292 388)" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="2" fill="var(--muted-foreground)" opacity="0.42">CENTRAL MOUNTAIN RANGE</text>
+              </g>
+              <g id="layer-routes"></g>
+              <g id="layer-leaders"></g>
+              <g id="layer-markers"></g>
+            </svg>
+          </div>
+
+          <div class="px-3.5 py-2.5 border-t border-[var(--card-border)] bg-[var(--sidebar)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] font-bold inline-flex items-center justify-center text-xs">1</span>
+              Sleeping Base (1&ndash;5)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,2 14,13 2,13" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.5"/></svg>
+              Hike &le;800 m
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" transform="rotate(45 8 8)" fill="var(--chart-4)" stroke="var(--card)" stroke-width="1.5"/></svg>
+              Highlight / Kavalan / Hub
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="var(--warning)" stroke="var(--card)" stroke-width="1.5"/><text x="8" y="11" text-anchor="middle" font-size="12" font-weight="700" fill="var(--card)">!</text></svg>
+              Quake / Road Alert
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-5 h-0.5 bg-[var(--chart-1)] inline-block"></span>
+              Drive Loop
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-5 border-t-2 border-dashed border-[var(--chart-2)] inline-block"></span>
+              High Speed Rail
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-5 border-t-2 border-dotted border-[var(--muted-foreground)] inline-block"></span>
+              Day Trip Spur
+            </span>
+          </div>
+        </section>
+
+        <aside class="space-y-4">
+          <section id="detail-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3"></section>
+          <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Route Sequence &amp; Bases</h2>
+              <span id="route-summary-pill" class="text-xs text-[var(--muted-foreground)]">5 bases &bull; 17 nights</span>
+            </div>
+            <div id="stops-list" class="space-y-1.5"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- VIEW 2: FULL ITINERARY -->
+    <section id="view-itinerary" class="hidden space-y-4">
+      <!-- Flight Window & Holiday Strategy -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">Flight Window &amp; October 2027 Holiday Strategy</h2>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--sidebar)] border border-[var(--border)] text-[var(--muted-foreground)]">Arrive Tue Oct 5 (06:30) &rarr; Depart Fri Oct 22 (23:30) &bull; 17 Nights</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Double Ten Weekend (Sat Oct 9 &ndash; Mon Oct 11)</div>
+            <p class="text-[var(--muted-foreground)]">Oct 10 falls on Sunday, making Mon Oct 11 an official substitute holiday. Both plans transfer early <strong>Fri morning Oct 8 (~08:00 AM)</strong> ahead of the rush, stay parked locally Sat&ndash;Mon, and resume driving quiet <strong>Tue Oct 12</strong>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Retrocession Day (Oct 23&ndash;25) Avoided</div>
+            <p class="text-[var(--muted-foreground)]">You fly home <strong>Fri Oct 22 at 23:30</strong> via Taipei&rsquo;s 35-min Airport MRT Express&mdash;completely avoiding Friday-evening outbound holiday traffic and the Oct 23&ndash;25 rush.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">06:30 AM Arrival Strategy (Tue Oct 5)</div>
+            <p class="text-[var(--muted-foreground)]">Grab coffee &amp; breakfast at TPE, pick up a mid-size SUV around 08:30&ndash;09:00 AM, and drive ~1.5 hrs on quiet mid-morning Freeways 3 &rarr; 5 straight to <strong>Jiaoxi hot springs</strong> (only if rested after the flight).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Option A vs Option B Comparison -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">Should We Skip the East Coast &amp; Taroko?</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Skipping the East Coast in October 2027 is a very strong, stress-free choice for hikers: Taroko&rsquo;s famous inner-gorge trails remain closed through ~2031, and skipping the east removes every quake gate and construction slow zone while freeing up room for <strong>BOTH</strong> Alishan/Tataka <em>and</em> Sun Moon Lake + quiet Monday-morning Hehuanshan (3,000 m+).
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">Factor</th>
+                <th class="py-2 px-3 font-semibold text-[var(--primary)]">Option A: No East Coast (Recommended)</th>
+                <th class="py-2 pl-3 font-semibold">Option B: Full Island (With East Coast)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 pr-3 font-medium">Roads &amp; Reliability</td>
+                <td class="py-2 px-3">100% smooth freeways &amp; west/central highways; zero quake gates</td>
+                <td class="py-2 pl-3">Suhua Hwy slope delays (+45m), Taroko Hwy 8 gates, Matai&rsquo;an 30 km/h bridge</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Hikes (&le;800 m)</td>
+                <td class="py-2 px-3">Yilan + Alishan + Yushan Tataka (2,862 m) + Hehuanshan (3,422 m) + Yangmingshan</td>
+                <td class="py-2 pl-3">Yilan + Taroko (Dekalun/Dali) + optional Walami + Alishan/Tataka + Yangmingshan</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Double Ten (Oct 9&ndash;11)</td>
+                <td class="py-2 px-3">Sheltered in Kaohsiung &amp; Tainan; 100% midweek Alishan!</td>
+                <td class="py-2 pl-3">Sheltered in Hualien (Hwy 8 gates usually relaxed); midweek Kaohsiung</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">HSR Return</td>
+                <td class="py-2 px-3">Taichung HSR (50 min to Taipei)</td>
+                <td class="py-2 pl-3">Chiayi HSR (1h 25m to Taipei)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">Trade-off</td>
+                <td class="py-2 px-3">Misses Qingshui Cliffs, Chishang rice fields &amp; Hualien Dongdamen</td>
+                <td class="py-2 pl-3">Misses Sun Moon Lake &amp; Hehuanshan 3,000 m+ peaks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Route Switcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div id="itin-subtabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap"></div>
+          <button id="itin-jump-map" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0">
+            View This Route on Map &rarr;
+          </button>
+        </div>
+        <div id="itin-content" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HIKES & 3,000 M -->
+    <section id="view-hikes" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold">Vetted Family Hikes (4&ndash;6 hrs &bull; &le;800 m Elevation Gain)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Click any trail name to jump to it on the map</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">Trail</th>
+                <th class="py-2 px-2 font-semibold">Region / Base</th>
+                <th class="py-2 px-2 font-semibold">Distance (RT)</th>
+                <th class="py-2 px-2 font-semibold">Elev. Gain</th>
+                <th class="py-2 px-2 font-semibold">Duration</th>
+                <th class="py-2 px-2 font-semibold">Difficulty</th>
+                <th class="py-2 px-2 font-semibold">Permit?</th>
+                <th class="py-2 pl-2 font-semibold">October Highlight</th>
+              </tr>
+            </thead>
+            <tbody id="hikes-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Hehuanshan 3,000 m Deep Dive -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">Deep Dive: Is a 3,000 m Hike (Hehuanshan) Moderate or Complex?</h2>
+        <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+          <strong>Verdict:</strong> On the trail itself, Hehuanshan&rsquo;s main day-hike peaks are <strong>non-technical and Easy&ndash;Moderate</strong>, require <strong>no climbing permits</strong>, and climb only <strong>220&ndash;500 m</strong> because Highway 14A drives right up to 3,000&ndash;3,275 m (Wuling Pass). What adds real-world complexity is <strong>thin alpine air, chilly/foggy afternoon weather (5&ndash;12&deg;C), and mountain parking</strong>&mdash;which Option A solves neatly by acclimatizing at Alishan &amp; Sun Moon Lake first and hiking on a quiet <strong>Monday morning (Oct 18)</strong>.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[560px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-semibold">Peak</th>
+                <th class="py-2 px-2 font-semibold">Summit</th>
+                <th class="py-2 px-2 font-semibold">Distance (RT)</th>
+                <th class="py-2 px-2 font-semibold">Elev. Gain</th>
+                <th class="py-2 px-2 font-semibold">Time</th>
+                <th class="py-2 px-2 font-semibold">Rating</th>
+                <th class="py-2 pl-2 font-semibold">Family Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Hehuan Main Peak</td>
+                <td class="py-2 px-2">3,417 m</td>
+                <td class="py-2 px-2">3.6 km</td>
+                <td class="py-2 px-2">~220 m</td>
+                <td class="py-2 px-2">1.5&ndash;2 hrs</td>
+                <td class="py-2 px-2">Easy&ndash;Mod</td>
+                <td class="py-2 pl-2">Wide paved/gravel road; great warm-up or combo</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Hehuan East Peak</td>
+                <td class="py-2 px-2">3,421 m</td>
+                <td class="py-2 px-2">2.2 km</td>
+                <td class="py-2 px-2">~320 m</td>
+                <td class="py-2 px-2">2&ndash;2.5 hrs</td>
+                <td class="py-2 px-2">Moderate</td>
+                <td class="py-2 pl-2">Steep wooden stairs; pair with Main Peak (~4 hrs)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Hehuan North Peak</td>
+                <td class="py-2 px-2">3,422 m</td>
+                <td class="py-2 px-2">4&ndash;5 km</td>
+                <td class="py-2 px-2">~450&ndash;500 m</td>
+                <td class="py-2 px-2">3.5&ndash;4.5 hrs</td>
+                <td class="py-2 px-2">Moderate</td>
+                <td class="py-2 pl-2">Steep rocky first 1 km, then sweeping alpine ridge</td>
+              </tr>
+              <tr class="opacity-75">
+                <td class="py-2 pr-3 font-semibold">Hehuan West Peak</td>
+                <td class="py-2 px-2">3,145 m</td>
+                <td class="py-2 px-2">~13.4 km</td>
+                <td class="py-2 px-2">&gt;1,000 m ups/downs</td>
+                <td class="py-2 px-2">8&ndash;10 hrs</td>
+                <td class="py-2 px-2 text-[var(--error)] font-semibold">Complex / Hard</td>
+                <td class="py-2 pl-2 font-semibold">Skip &mdash; exceeds 800 m gain &amp; 4&ndash;6 hr limits</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: KAVALAN, ROADS & TIPS -->
+    <section id="view-tips" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Kavalan Playbook -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-bold">Kavalan Whisky Distillery Playbook (Yilan)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">No. 326, Sec. 2, Yuanshan Rd., Yuanshan Township (~20&ndash;25 min from Jiaoxi) &bull; Open daily 09:00&ndash;18:00</p>
+          <div class="p-3 rounded-lg border border-[var(--error)] bg-[color-mix(in_srgb,var(--error)_10%,var(--card))] text-xs leading-relaxed">
+            <strong>Zero-Tolerance Driving Warning:</strong> Taiwan enforces strict drunk-driving laws at very low blood-alcohol levels. Leave the rental car at your Jiaoxi hotel and take a ~25-min taxi/Uber if both adults want to taste or blend.
+          </div>
+          <ul class="space-y-2 text-xs leading-relaxed">
+            <li>&bull; <strong>Free Tour:</strong> General entry and self-guided walk through the copper pot stills &amp; humid barrel warehouses are free (great for teens too).</li>
+            <li>&bull; <strong>DIY Whisky Blending Lab (18+ only):</strong> 40-min sessions at <strong>10:10, 11:10, 13:10, 14:10, 15:10, 16:10</strong> (NTD 1,800 per 300 ml custom bottle). Book ahead at <a href="https://www.kavalanwhisky.com/en/reservation.php?act=diy" target="_blank" rel="noopener noreferrer" class="underline text-[var(--link)]">kavalanwhisky.com</a>.</li>
+            <li>&bull; <strong>For the Teens (13 &amp; 15):</strong> Taiwan law restricts blending/tasting to 18+. Teens can chill upstairs at <strong>Mr. Brown Caf&eacute;</strong> inside the same building with iced drinks, waffles, or lunch.</li>
+          </ul>
+        </div>
+
+        <!-- Road & Quake Status -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-base font-bold">Mountain Roads &amp; Post-Earthquake Reference</h2>
+          <ul class="space-y-2 text-xs leading-relaxed">
+            <li>&bull; <strong>Option A &mdash; Hwy 21 (Alishan / Tataka &rarr; Sun Moon Lake):</strong> Open daily <strong>07:00&ndash;17:30</strong> (closes nightly). Fast all-freeway backup via Chiayi &rarr; Freeway 3 &rarr; Shuili (~3 hrs) if rainy.</li>
+            <li>&bull; <strong>Option B &mdash; Taroko Gorge (Restoring through ~2031):</strong> Visitor Center, Dekalun&ndash;Dali Trail, Chongde cliffs, Tianxiang &amp; short Lushui stretches (250&ndash;450 m) are open; Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Eternal Spring Shrine &amp; Zhuilu remain <strong>closed</strong>.</li>
+            <li>&bull; <strong>Option B &mdash; Hwy 8 &amp; East Coast Roads:</strong> Hwy 8 normally uses 5 daily traffic gates (often relaxed on Double Ten weekend Oct 9&ndash;11); Suhua Hwy 9 has modern tunnels + daytime slope delays (+45m buffer); Matai&rsquo;an temporary steel bridge has a 30 km/h slow zone; Sanxiantai Arch Bridge closed for renos through ~late 2027.</li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <a href="https://168.thb.gov.tw" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[var(--sidebar)] border border-[var(--border)] text-[var(--link)] hover:underline">Highway Bureau Live (168) &nearr;</a>
+            <a href="https://www.taroko.gov.tw/en/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[var(--sidebar)] border border-[var(--border)] text-[var(--link)] hover:underline">Taroko NP Status &nearr;</a>
+            <a href="https://www.ysnp.gov.tw/En/Highway/C001300" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[var(--sidebar)] border border-[var(--border)] text-[var(--link)] hover:underline">Yushan / Hwy 21 &nearr;</a>
+            <a href="https://hike.taiwan.gov.tw/en/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[var(--sidebar)] border border-[var(--border)] text-[var(--link)] hover:underline">Hike Smart Permits &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practical Road-Trip Checklist -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-2.5">
+        <h2 class="text-base font-bold">Practical Road-Trip &amp; Booking Checklist</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <strong class="block mb-1">Driver&rsquo;s License &amp; IDP Reciprocity</strong>
+            Taiwan checks International Driving Permits strictly by country reciprocity. Verify your home country on Taiwan&rsquo;s Highway Bureau list and bring <strong>original home license + official IDP + passport</strong>.
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <strong class="block mb-1">One-Way Car Rentals &amp; eTag</strong>
+            Avis, Budget, Chailease &amp; Carplus support TPE pickup and HSR drop-off (Taichung / Chiayi / Zuoying; ~NTD 1,500&ndash;3,000 drop fee). Highway tolls run via automatic <strong>eTag</strong>.
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <strong class="block mb-1">Booking Windows &amp; Closures</strong>
+            THSR opens <strong>29 days prior</strong>; Alishan Forest Railway <strong>14 days prior</strong>; full Mianyue permit <strong>5&ndash;60 days prior</strong>. Taipei&rsquo;s NPM &amp; Maokong Gondola close Mondays (you&rsquo;re there Tue&ndash;Fri!). Ruifeng Night Market: Tue, Thu&ndash;Sun.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const COUNTIES = [{"name":"Changhua County","enclave":false,"d":"M211.8,390.4L194.1,387.3L186.3,387.6L169.5,381.2L146.2,383.3L133.1,378.5L137.6,373.5L137.9,373.3L137.9,373.2L139.1,373.1L142.1,371.7L148.4,358.6L145.6,357.3L150.4,347.6L154.2,346.9L161.0,327.9L170.9,325.9L171.6,319.2L160.4,325.0L172.2,311.2L177.0,310.7L181.2,302.9L185.0,304.2L190.0,317.1L194.7,321.0L206.3,323.1L209.0,337.4L219.3,342.0L211.1,344.9L213.0,352.5L210.3,355.0L210.4,367.0L207.6,378.1L211.8,383.1L218.4,383.3L217.4,388.6L211.8,390.4Z"},{"name":"Chiayi County","enclave":false,"d":"M214.5,509.9L199.8,511.4L187.9,506.8L190.2,504.1L188.6,491.2L191.3,488.4L185.6,484.8L186.1,480.3L176.4,471.8L171.1,470.2L154.7,472.5L137.6,483.1L127.4,495.7L121.9,496.0L108.5,485.4L116.3,476.3L112.0,462.5L116.4,452.4L109.8,453.7L109.2,447.3L114.0,446.9L129.4,450.5L134.0,448.3L133.4,442.2L138.7,444.9L146.0,435.5L155.5,431.4L164.8,424.4L168.8,426.1L182.1,422.6L188.6,428.6L197.4,432.7L213.4,432.2L219.5,436.1L230.4,435.4L229.8,427.7L236.1,427.3L247.9,432.7L245.0,442.2L249.7,456.4L274.5,457.9L263.3,461.2L253.2,468.3L248.4,478.5L224.4,493.9L223.9,496.8L213.4,495.0L212.0,501.8L214.5,509.9Z"},{"name":"Hsinchu County","enclave":false,"d":"M280.2,145.1L290.2,143.8L294.5,151.9L313.0,157.7L313.6,165.9L323.9,173.3L331.7,174.9L343.4,184.9L342.5,197.5L352.8,202.9L355.3,217.6L362.5,219.0L362.1,232.1L351.4,241.9L345.5,251.0L334.2,253.7L334.7,248.0L326.1,239.0L325.9,235.6L315.3,237.9L311.5,236.1L297.1,238.3L298.4,232.1L295.0,226.6L298.9,219.9L276.0,199.3L277.9,193.7L270.1,193.4L272.4,186.6L281.2,179.2L288.1,183.7L286.9,174.0L269.8,163.5L276.6,148.9L280.2,145.1Z"},{"name":"Hualien County","enclave":false,"d":"M288.5,494.5L290.7,487.7L280.3,481.0L288.1,469.8L285.8,465.2L292.2,461.8L290.7,457.1L297.2,447.6L309.7,448.1L314.0,433.2L324.4,430.4L327.1,425.2L330.4,406.7L328.9,398.6L323.7,394.3L337.2,364.7L337.2,351.2L334.5,347.6L340.0,332.4L345.7,328.0L347.6,320.5L339.3,316.3L340.8,307.2L350.0,302.6L350.6,297.3L359.0,288.7L359.3,284.4L368.6,276.4L372.0,267.3L379.9,271.8L391.6,273.8L401.9,278.2L400.6,274.9L407.9,272.9L406.2,266.8L422.7,275.1L435.7,278.1L427.8,291.6L414.0,303.4L413.0,317.8L405.0,327.1L404.9,332.7L410.7,342.7L402.7,354.4L403.7,358.4L401.0,374.2L396.1,387.1L394.7,399.7L391.7,404.9L386.6,435.4L383.9,440.0L383.6,453.2L383.6,453.0L384.0,453.0L384.0,453.2L384.2,453.2L380.9,465.2L370.7,464.5L361.9,475.6L366.5,481.2L357.6,493.7L349.2,519.1L345.8,523.2L346.5,530.7L336.8,537.0L333.5,530.7L324.7,526.5L320.6,514.9L310.7,514.9L308.6,510.8L298.4,508.1L290.7,493.9L288.5,494.5Z"},{"name":"Kaohsiung City","enclave":false,"d":"M119.8,576.5L123.3,574.6L136.4,579.9L140.1,578.2L154.8,581.6L160.5,574.9L167.5,575.6L175.1,560.0L197.7,539.9L206.1,524.5L211.1,520.0L214.5,509.9L212.0,501.8L213.4,495.0L223.9,496.8L224.4,493.9L248.4,478.5L253.2,468.3L263.3,461.2L274.5,457.9L284.4,459.4L285.8,465.2L288.1,469.8L280.3,481.0L290.7,487.7L288.5,494.5L279.6,497.9L265.5,509.0L265.4,518.9L258.5,525.5L260.3,538.8L255.3,556.0L248.4,564.8L247.7,570.4L251.1,581.9L255.4,583.9L256.2,591.2L247.1,587.0L239.7,592.5L229.2,583.7L224.1,583.5L218.7,588.2L212.4,582.4L203.5,586.2L195.7,593.3L178.8,592.7L174.9,609.7L175.3,617.7L171.7,628.8L171.3,640.6L173.7,645.5L169.0,659.8L169.0,669.0L164.4,668.6L146.7,654.3L135.7,638.7L134.9,630.1L139.3,623.8L123.1,591.3L119.8,576.5Z"},{"name":"Miaoli County","enclave":false,"d":"M334.2,253.7L327.5,263.4L324.2,260.7L315.1,268.1L310.7,268.4L301.4,276.9L297.2,276.2L292.6,282.0L284.8,275.6L267.4,273.1L265.2,282.5L250.0,283.2L244.5,277.9L237.0,275.9L225.9,269.1L208.1,251.2L216.1,243.1L216.1,242.9L228.2,216.0L234.2,214.4L240.6,204.1L247.3,202.7L255.3,195.0L258.9,188.5L264.6,187.4L270.1,193.4L277.9,193.7L276.0,199.3L298.9,219.9L295.0,226.6L298.4,232.1L297.1,238.3L311.5,236.1L315.3,237.9L325.9,235.6L326.1,239.0L334.7,248.0L334.2,253.7Z"},{"name":"Nantou County","enclave":false,"d":"M350.6,297.3L350.0,302.6L340.8,307.2L339.3,316.3L347.6,320.5L345.7,328.0L340.0,332.4L334.5,347.6L337.2,351.2L337.2,364.7L323.7,394.3L328.9,398.6L330.4,406.7L327.1,425.2L324.4,430.4L314.0,433.2L309.7,448.1L297.2,447.6L290.7,457.1L292.2,461.8L285.8,465.2L284.4,459.4L274.5,457.9L249.7,456.4L245.0,442.2L247.9,432.7L236.1,427.3L229.8,427.7L227.7,424.6L218.3,428.0L209.6,423.7L212.4,415.8L211.9,403.5L214.6,399.7L211.8,390.4L217.4,388.6L218.4,383.3L211.8,383.1L207.6,378.1L210.4,367.0L210.3,355.0L213.0,352.5L211.1,344.9L219.3,342.0L233.8,344.4L249.1,329.4L250.5,320.5L267.4,321.8L273.0,317.8L281.4,319.2L286.3,311.3L293.2,311.9L303.1,303.1L309.7,303.1L316.0,296.9L320.2,299.1L330.9,297.6L333.9,292.8L338.9,295.7L350.6,297.3Z"},{"name":"New Taipei City","enclave":false,"d":"M377.8,201.6L371.7,194.5L366.9,183.1L371.7,177.6L364.1,166.5L356.8,167.7L351.2,165.0L352.6,158.4L347.5,154.4L347.6,137.5L357.0,136.3L364.0,127.7L359.7,119.2L351.5,117.2L338.9,107.2L355.5,103.0L364.4,96.6L364.4,92.1L371.3,79.9L383.7,70.3L383.7,70.2L388.8,68.4L389.0,68.4L389.3,68.5L389.6,68.7L389.6,68.9L398.0,69.3L407.1,75.6L408.6,81.9L416.9,89.1L417.0,89.1L420.6,87.1L420.6,86.9L420.6,86.5L420.8,86.5L420.8,86.4L421.5,86.4L420.2,89.1L419.8,89.6L422.9,94.8L407.6,101.8L413.4,112.8L430.2,120.9L434.9,118.9L432.1,108.8L440.7,107.5L441.6,103.4L449.9,105.2L452.8,105.6L453.2,105.4L455.7,105.6L464.8,106.5L464.4,112.0L464.0,112.6L466.7,118.5L466.5,123.7L471.3,127.5L481.2,129.0L481.5,128.9L481.8,129.8L481.8,130.0L478.8,132.7L477.8,133.4L477.4,134.0L473.8,135.8L464.0,136.5L450.3,140.6L451.7,148.1L437.9,155.5L433.0,162.7L427.9,162.8L419.1,170.4L407.0,173.1L400.4,179.2L400.8,190.3L388.1,198.6L377.8,201.6Z"},{"name":"Pingtung County","enclave":false,"d":"M156.2,702.0L156.8,697.4L162.1,696.1L156.2,702.0Z M224.6,758.9L226.5,751.3L220.8,726.4L213.9,716.6L212.4,706.5L197.6,688.8L174.7,675.7L169.0,669.0L169.0,659.8L173.7,645.5L171.3,640.6L171.7,628.8L175.3,617.7L174.9,609.7L178.8,592.7L195.7,593.3L203.5,586.2L212.4,582.4L218.7,588.2L224.1,583.5L229.2,583.7L239.7,592.5L247.1,587.0L256.2,591.2L256.9,596.8L263.8,600.4L262.1,613.3L258.9,618.2L253.5,618.0L242.7,623.6L235.7,636.5L231.3,653.2L236.4,665.1L234.0,671.0L240.6,679.6L234.6,684.8L232.5,691.8L240.4,697.2L238.9,707.2L242.7,713.2L256.1,720.7L262.4,718.2L261.8,738.0L263.3,763.2L252.1,774.0L251.5,781.0L256.2,792.0L247.8,784.4L234.7,779.6L228.4,787.5L226.7,775.8L221.2,763.4L224.6,758.9Z"},{"name":"Taichung City","enclave":false,"d":"M190.5,277.9L190.5,278.1L190.3,278.1L190.2,278.1L190.5,277.9Z M208.1,251.2L225.9,269.1L237.0,275.9L244.5,277.9L250.0,283.2L265.2,282.5L267.4,273.1L284.8,275.6L292.6,282.0L297.2,276.2L301.4,276.9L310.7,268.4L315.1,268.1L324.2,260.7L327.5,263.4L334.2,253.7L345.5,251.0L348.4,260.3L356.6,266.6L366.0,263.8L372.0,267.3L368.6,276.4L359.3,284.4L359.0,288.7L350.6,297.3L338.9,295.7L333.9,292.8L330.9,297.6L320.2,299.1L316.0,296.9L309.7,303.1L303.1,303.1L293.2,311.9L286.3,311.3L281.4,319.2L273.0,317.8L267.4,321.8L250.5,320.5L249.1,329.4L233.8,344.4L219.3,342.0L209.0,337.4L206.3,323.1L194.7,321.0L190.0,317.1L185.0,304.2L181.2,302.9L177.6,299.3L184.6,286.9L183.7,282.2L193.2,279.4L197.0,267.4L208.1,251.2Z"},{"name":"Tainan City","enclave":false,"d":"M214.5,509.9L211.1,520.0L206.1,524.5L197.7,539.9L175.1,560.0L167.5,575.6L160.5,574.9L154.8,581.6L140.1,578.2L136.4,579.9L123.3,574.6L119.8,576.5L116.2,562.3L92.3,543.1L96.8,528.4L105.0,494.8L108.5,485.4L121.9,496.0L127.4,495.7L137.6,483.1L154.7,472.5L171.1,470.2L176.4,471.8L186.1,480.3L185.6,484.8L191.3,488.4L188.6,491.2L190.2,504.1L187.9,506.8L199.8,511.4L214.5,509.9Z"},{"name":"Taitung County","enclave":false,"d":"M334.1,579.0L334.3,578.2L334.5,578.1L334.7,577.8L334.1,579.0Z M320.8,594.8L320.8,594.7L320.8,594.8Z M382.5,634.1L382.7,634.1L374.5,627.5L380.0,625.9L383.9,628.1L384.3,628.6L383.9,629.0L383.1,630.2L383.3,631.1L382.5,634.1Z M365.6,509.9L365.5,510.1L365.4,510.1L361.6,513.5L362.1,530.0L365.6,531.5L362.3,533.6L362.1,533.6L360.8,534.0L360.2,534.7L360.0,534.8L358.7,537.2L358.7,537.4L358.5,537.4L353.6,539.4L353.6,540.1L344.4,563.3L336.8,574.6L334.7,577.8L334.5,578.1L334.3,578.5L334.2,578.7L334.1,579.0L328.7,586.6L320.4,590.0L320.8,594.7L320.8,594.8L321.2,602.4L315.4,610.7L306.7,618.5L290.3,628.1L284.5,645.5L279.4,650.3L272.2,673.7L262.1,699.4L262.4,718.2L256.1,720.7L242.7,713.2L238.9,707.2L240.4,697.2L232.5,691.8L234.6,684.8L240.6,679.6L234.0,671.0L236.4,665.1L231.3,653.2L235.7,636.5L242.7,623.6L253.5,618.0L258.9,618.2L262.1,613.3L263.8,600.4L256.9,596.8L256.2,591.2L255.4,583.9L251.1,581.9L247.7,570.4L248.4,564.8L255.3,556.0L260.3,538.8L258.5,525.5L265.4,518.9L265.5,509.0L279.6,497.9L288.5,494.5L290.7,493.9L298.4,508.1L308.6,510.8L310.7,514.9L320.6,514.9L324.7,526.5L333.5,530.7L336.8,537.0L346.5,530.7L345.8,523.2L349.2,519.1L357.6,493.7L366.5,481.2L361.9,475.6L370.7,464.5L380.9,465.2L376.6,476.0L374.5,490.0L368.2,496.5L365.6,509.9Z M383.8,753.0L383.9,753.1L395.3,752.6L395.5,755.7L395.5,755.9L394.9,758.4L394.9,758.6L401.6,766.2L401.6,766.3L401.6,766.5L401.6,766.7L399.7,770.2L390.5,765.2L390.3,765.2L389.4,765.4L389.3,765.4L383.6,760.2L383.8,753.0Z"},{"name":"Taoyuan County","enclave":false,"d":"M338.9,107.2L351.5,117.2L359.7,119.2L364.0,127.7L357.0,136.3L347.6,137.5L347.5,154.4L352.6,158.4L351.2,165.0L356.8,167.7L364.1,166.5L371.7,177.6L366.9,183.1L371.7,194.5L377.8,201.6L371.8,204.1L367.5,216.0L362.5,219.0L355.3,217.6L352.8,202.9L342.5,197.5L343.4,184.9L331.7,174.9L323.9,173.3L313.6,165.9L313.0,157.7L294.5,151.9L290.2,143.8L280.2,145.1L287.9,129.7L292.3,124.2L303.1,117.8L317.2,114.0L324.8,109.0L338.9,107.2Z"},{"name":"Yilan County","enclave":false,"d":"M455.5,231.1L453.2,232.7L453.0,232.7L449.6,234.1L451.1,241.9L440.8,253.2L435.3,273.8L435.7,278.1L422.7,275.1L406.2,266.8L407.9,272.9L400.6,274.9L401.9,278.2L391.6,273.8L379.9,271.8L372.0,267.3L366.0,263.8L356.6,266.6L348.4,260.3L345.5,251.0L351.4,241.9L362.1,232.1L362.5,219.0L367.5,216.0L371.8,204.1L377.8,201.6L388.1,198.6L400.8,190.3L400.4,179.2L407.0,173.1L419.1,170.4L427.9,162.8L433.0,162.7L437.9,155.5L451.7,148.1L450.3,140.6L464.0,136.5L473.8,135.8L473.7,135.8L473.6,136.0L469.0,137.9L465.0,140.6L464.6,141.8L464.6,142.0L464.4,142.1L462.5,143.1L461.7,143.8L461.7,144.0L461.7,144.4L461.7,144.6L461.7,144.7L457.8,149.6L457.8,149.7L457.7,149.9L457.5,150.1L457.4,150.1L452.4,154.9L452.4,155.1L452.1,155.1L452.0,155.2L451.8,155.2L451.5,155.2L450.9,156.4L450.7,156.5L450.7,156.7L450.6,156.7L447.5,161.4L444.6,178.6L449.0,204.3L453.0,214.4L457.6,217.1L455.5,231.1Z"},{"name":"Yunlin County","enclave":false,"d":"M97.1,453.5L90.2,457.3L89.0,463.2L84.6,458.7L100.4,446.6L97.1,453.5Z M229.8,427.7L230.4,435.4L219.5,436.1L213.4,432.2L197.4,432.7L188.6,428.6L182.1,422.6L168.8,426.1L164.8,424.4L155.5,431.4L146.0,435.5L138.7,444.9L133.4,442.2L134.0,448.3L129.4,450.5L114.0,446.9L111.9,425.9L114.7,417.6L121.2,408.1L118.7,407.2L118.7,396.4L121.7,388.0L117.6,389.3L130.3,377.6L133.1,378.5L146.2,383.3L169.5,381.2L186.3,387.6L194.1,387.3L211.8,390.4L214.6,399.7L211.9,403.5L212.4,415.8L209.6,423.7L218.3,428.0L227.7,424.6L229.8,427.7Z"},{"name":"Chiayi City","enclave":true,"d":"M170.0,449.4L174.9,448.1L184.2,453.4L183.3,460.9L178.9,459.5L171.9,464.0L163.8,459.4L162.2,452.3L170.0,449.4Z"},{"name":"Hsinchu City","enclave":true,"d":"M269.8,163.5L286.9,174.0L288.1,183.7L281.2,179.2L272.4,186.6L270.1,193.4L264.6,187.4L258.9,188.5L266.7,163.8L269.8,163.5Z"},{"name":"Keelung City","enclave":true,"d":"M428.7,98.0L437.0,100.0L437.4,100.0L441.6,103.4L440.6,107.8L432.3,109.1L435.8,116.7L426.9,120.7L411.9,111.5L408.3,101.5L423.0,94.8L428.7,98.0Z"},{"name":"Taipei City","enclave":true,"d":"M393.5,87.6L398.0,90.9L397.0,96.0L402.9,104.7L400.6,107.9L407.1,114.0L404.6,118.5L410.6,126.0L400.6,130.9L401.6,140.6L393.8,139.7L387.1,134.3L385.7,128.2L380.4,130.2L379.1,125.2L383.1,117.4L379.3,111.5L373.4,109.5L374.9,104.3L382.1,96.2L393.5,87.6Z"}];
+
+    function proj(lon, lat) {
+      const x = 30 + ((lon - 119.72) / (122.25 - 119.72)) * 500;
+      const y = 30 + ((25.48 - lat) / (25.48 - 21.72)) * 800;
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    }
+
+    const POIS = {
+      tpe: {
+        id: 'tpe',
+        name: 'Taoyuan Airport (TPE)',
+        short: 'TPE Airport',
+        category: 'highlight',
+        lat: 25.0777, lon: 121.2328,
+        dx: -16, dy: 3, anchor: 'end',
+        subtitle: 'Start & Finish Hub • Pick Up Rental Car',
+        driveTime: '~1h 15m – 1h 30m to Yilan (Freeways 3 → 5)',
+        tips: [
+          'Arrive Tue Oct 5 (~06:30 AM), grab breakfast/coffee, pick up a mid-size SUV around 08:30–09:00 AM, and bypass Taipei traffic via Freeways 3 → 5.',
+          'Arrival-time tip: Only drive straight to Yilan if rested after the overnight flight.',
+          'Depart Fri Oct 22 (23:30) via the 35-min Airport MRT Express straight from Taipei Main Station—zero holiday road traffic.'
+        ]
+      },
+      yilan: {
+        id: 'yilan',
+        name: 'Yilan / Jiaoxi Hot Springs',
+        short: 'Yilan / Jiaoxi',
+        category: 'base',
+        lat: 24.8280, lon: 121.7717,
+        dx: 18, dy: 2, anchor: 'start',
+        subtitle: 'Base 1 • Hot-Spring Valley & Food Markets',
+        driveTime: '~1.5 hrs from TPE Airport',
+        tips: [
+          'Flat-land hot springs in Jiaoxi make an ideal jet-lag recovery base for 3 midweek nights (Tue Oct 5 – Fri Oct 8).',
+          '20–25 min from Kavalan Whisky Distillery and ~1 hr to Teapot Mountain / Jiufen.',
+          'Evening food pick: Luodong Night Market (scallion pancakes, dragon-phoenix rolls, smoked duck).'
+        ]
+      },
+      kavalan: {
+        id: 'kavalan',
+        name: 'Kavalan Whisky Distillery',
+        short: 'Kavalan Distillery',
+        category: 'highlight',
+        lat: 24.7145, lon: 121.6915,
+        dx: 32, dy: 16, anchor: 'start', leader: true,
+        subtitle: 'Free Self-Guided Tour + DIY Blending Lab',
+        driveTime: '20–25 min from Jiaoxi (take taxi if both adults taste!)',
+        alert: 'Zero-tolerance DUI law in Taiwan: Leave the rental car at your Jiaoxi hotel and take a short taxi/Uber if both adults want to taste or blend.',
+        tips: [
+          'Open daily 09:00–18:00; admission & copper pot-still / humid warehouse tour are free.',
+          'DIY Blending Lab (18+ only per Taiwan law): 40-min sessions at 10:10, 11:10, 13:10, 14:10, 15:10, 16:10 (NTD 1,800 per 300 ml custom bottle; reserve online).',
+          'For the teens (13 & 15): Mr. Brown Café upstairs in the same complex offers drinks, waffles, and lunch while adults finish tasting.'
+        ]
+      },
+      teapot: {
+        id: 'teapot',
+        name: 'Teapot Mountain & Jiufen',
+        short: 'Teapot Mtn / Jiufen',
+        category: 'hike',
+        lat: 25.1095, lon: 121.8576,
+        dx: 14, dy: -4, anchor: 'start',
+        subtitle: 'Northeast Coast Ridge Hike + Lantern Old Street',
+        driveTime: '~1 hr north from Jiaoxi',
+        hike: { distance: '~7.5 km loop', gain: '~480 m', duration: '3.5–4.5 hrs', difficulty: 'Moderate', permit: 'No' },
+        tips: [
+          'Teapot Mountain + Banpingshan Ridge Loop combines sweeping Pacific views with a fun rock-tunnel scramble and short rope sections teens love.',
+          'Pair the hike with late-afternoon snacks, taro balls, and sunset teahouse views in nearby Jiufen Old Street.'
+        ]
+      },
+      matcha: {
+        id: 'matcha',
+        name: 'Matcha Mountain (Shengmu Trail)',
+        short: 'Matcha Mtn',
+        category: 'hike',
+        lat: 24.8420, lon: 121.7260,
+        dx: -14, dy: -10, anchor: 'end', labelOnHover: true,
+        subtitle: 'Emerald Mountain Ridge Right Above Jiaoxi',
+        driveTime: '10 min from Jiaoxi center (Wufengqi trailhead)',
+        hike: { distance: '11.2 km RT', gain: '~770 m', duration: '4.5–5.5 hrs', difficulty: 'Mod–Hard', permit: 'No' },
+        tips: [
+          'Reopened Nov 2026 after trail repairs; right under your 800 m elevation cap.',
+          'Zero long driving required—walk straight off the mountain and soak in your Jiaoxi hot spring.'
+        ]
+      },
+      taipingshan: {
+        id: 'taipingshan',
+        name: 'Taipingshan (Taiwan Beech + Cueifong)',
+        short: 'Taipingshan',
+        category: 'hike',
+        lat: 24.4960, lon: 121.5355,
+        dx: -14, dy: 4, anchor: 'end',
+        subtitle: 'Golden October Beech Forest & Alpine Lake',
+        driveTime: '~1.5 hrs each way from Jiaoxi',
+        hike: { distance: '~11.5 km combined', gain: '~400 m', duration: '5–6 hrs', difficulty: 'Easy–Mod', permit: 'No (park entry fee)' },
+        tips: [
+          'Mid-to-late October is prime golden-leaf season on the Taiwan Beech Trail.',
+          'Combine Cueifong Lake Circular Trail with Taiwan Beech Trail for a full 5–6 hr day at ~1,900–2,000 m.'
+        ]
+      },
+      qingshui: {
+        id: 'qingshui',
+        name: 'Qingshui Cliffs & Suhua Hwy',
+        short: 'Qingshui Cliffs',
+        category: 'alert',
+        lat: 24.1970, lon: 121.6580,
+        dx: 18, dy: -12, anchor: 'start',
+        subtitle: 'Dramatic Pacific Marble Cliffs (Chongde)',
+        driveTime: 'Along Hwy 9 between Jiaoxi & Hualien (~2.5–3 hrs total)',
+        alert: 'Suhua Highway (Hwy 9) runs via modern tunnels/bridges, with occasional daytime single-lane slope repairs—drive in daylight and add a +45 min buffer. Chongde first platform & beach are open; Huide Viewpoint remains closed.',
+        tips: [
+          'Best accessible stops: Chongde Recreation Area viewing deck and Chongde Beach right below the cliffs.',
+          'Check live conditions before setting out on the Happy Highway App (幸福公路) or 168.thb.gov.tw.'
+        ]
+      },
+      taroko: {
+        id: 'taroko',
+        name: 'Taroko National Park',
+        short: 'Taroko Gorge',
+        category: 'alert',
+        lat: 24.1585, lon: 121.6215,
+        dx: 22, dy: 14, anchor: 'start', leader: true,
+        subtitle: 'Post-2024 Quake Status + Dekalun–Dali Hike',
+        driveTime: '35 min north of Hualien City',
+        hike: { distance: '~5.6 km RT (to Dali)', gain: '~300 m (Dekalun) / ~800 m (Dali)', duration: '2 hrs (Dekalun) / 4–5 hrs (Dali)', difficulty: 'Mod–Hard', permit: 'No' },
+        alert: 'PARTIAL ACCESS (restoration through ~2031): Shakadang, Swallow Grotto, Tunnel of Nine Turns, Baiyang, Eternal Spring Shrine, Buluowan & Zhuilu Old Road remain CLOSED. Hwy 8 (Entrance ↔ Tianxiang) opens only in 5 daily windows (often relaxed on Double Ten Oct 9–11).',
+        tips: [
+          'Most reliable hike: Dekalun Trail (steep boardwalk stairs, 300 m gain) or up to Dali Village (~800 m gain) — NO Hwy 8 traffic gate needed.',
+          'Rain Plan B: If heavy rain triggers a gorge closure, pivot smoothly to Qixingtan Beach cycling and Liyu Lake kayaking.'
+        ]
+      },
+      hualien: {
+        id: 'hualien',
+        name: 'Hualien City & Coast',
+        short: 'Hualien',
+        category: 'base',
+        lat: 23.9872, lon: 121.6016,
+        dx: 18, dy: 6, anchor: 'start',
+        subtitle: 'Base 2 (Options B/C) • Taroko Gateway & Pebble Coast',
+        driveTime: '~2.5–3 hrs from Jiaoxi via Suhua Hwy 9',
+        tips: [
+          'Absorbs Double Ten weekend locally (Fri Oct 8 AM arrival) with zero long holiday drives.',
+          'Bike along Qixingtan Beach and spend an evening at spacious Dongdamen Night Market (Indigenous grilled wild boar, bamboo-tube rice, mochi).'
+        ]
+      },
+      mataian: {
+        id: 'mataian',
+        name: "Matai'an Creek Bridge (Guangfu)",
+        short: "Matai'an Bridge",
+        category: 'alert',
+        lat: 23.6750, lon: 121.4250,
+        dx: 16, dy: 4, anchor: 'start',
+        subtitle: 'East Rift Valley Hwy 9 Slow Zone',
+        driveTime: '~50 min south of Hualien on Hwy 9',
+        alert: 'Original bridge washed out in Sept 2025 barrier-lake flood; temporary steel bridge has a 30 km/h speed limit (permanent bridge targeted late 2027).',
+        tips: [
+          'Passable for all passenger cars; just allow 10–15 extra minutes on your Hwy 9 Rift Valley drive.'
+        ]
+      },
+      walami: {
+        id: 'walami',
+        name: 'Walami Trail (Yushan East)',
+        short: 'Walami Trail',
+        category: 'hike',
+        lat: 23.3145, lon: 121.2190,
+        dx: -14, dy: 4, anchor: 'end',
+        subtitle: 'Jungle Suspension Bridges & Waterfalls',
+        driveTime: '~1h 45m south of Hualien (near Yuli)',
+        hike: { distance: '~9 km RT (to Jiaxin)', gain: '~350 m', duration: '3–3.5 hrs', difficulty: 'Easy–Mod', permit: 'No (up to 4.5 km)' },
+        tips: [
+          'Lush subtropical canyon on the historic Batongguan trail—cross two dramatic suspension bridges to Shanfeng Waterfalls.',
+          'Featured hiking centerpiece in Option C, or optional East Rift Valley day trip in Option B.'
+        ]
+      },
+      chishang: {
+        id: 'chishang',
+        name: 'Chishang & Brown Boulevard',
+        short: 'Chishang',
+        category: 'highlight',
+        lat: 23.1165, lon: 121.2195,
+        dx: -16, dy: 4, anchor: 'end',
+        subtitle: 'Golden October Rice Fields & Bento Lunch',
+        driveTime: '~2h 15m from Hualien',
+        tips: [
+          'October brings golden pre-harvest rice paddies framed by steep East Rift Valley mountains.',
+          'Rent electric family bikes along car-free Brown Boulevard and grab a classic Chishang wooden-box bento lunch.'
+        ]
+      },
+      sanxiantai: {
+        id: 'sanxiantai',
+        name: 'Sanxiantai Arch Bridge (Hwy 11)',
+        short: 'Sanxiantai Bridge',
+        category: 'alert',
+        lat: 23.1245, lon: 121.4110,
+        dx: 16, dy: 4, anchor: 'start',
+        subtitle: 'East Coast Landmark Under Renovation',
+        driveTime: 'Coastal detour on Hwy 11 (~40 min from Chishang)',
+        alert: 'The 8-arch footbridge & offshore island trail are CLOSED for major renovations from May 2026 through late 2027 (visible from the coastal pebble beach).',
+        tips: [
+          'Skip the bridge crossing until post-2027, or stop briefly at the shore park if cruising Hwy 11.'
+        ]
+      },
+      taitung: {
+        id: 'taitung',
+        name: 'Taitung & Dulan Surf Coast',
+        short: 'Taitung / Dulan',
+        category: 'highlight',
+        lat: 22.8780, lon: 121.2290,
+        dx: 16, dy: 4, anchor: 'start',
+        subtitle: 'Chill Pacific Surf Village & Night Market',
+        driveTime: '~45 min south of Chishang',
+        tips: [
+          'Serves as Base 3 (3 nights) in Option C—breaking the Hualien → Kaohsiung drive into short, relaxed hops.',
+          'Teens love Dulan’s surf/artist vibe (great for a beginner surf lesson), Tiehua Music Village lanterns, and Taitung Night Market.'
+        ]
+      },
+      duoliang: {
+        id: 'duoliang',
+        name: 'Duoliang Station & South-Link Hwy',
+        short: 'Duoliang Station',
+        category: 'highlight',
+        lat: 22.5070, lon: 120.9610,
+        dx: 14, dy: 6, anchor: 'start',
+        subtitle: 'Cliffside Train Viewpoint Above the Pacific',
+        driveTime: '~45 min south of Taitung City',
+        tips: [
+          'Short scenic leg-stretch overlooking trains emerging from coastal tunnels high above the ocean.',
+          'From here you cross smoothly west via the tunneled South-Link Highway (Hwy 9), completely avoiding Hwy 20’s Tue–Thu mountain closures.'
+        ]
+      },
+      kaohsiung: {
+        id: 'kaohsiung',
+        name: 'Kaohsiung City & Harbor',
+        short: 'Kaohsiung',
+        category: 'base',
+        lat: 22.6273, lon: 120.3014,
+        dx: -18, dy: 12, anchor: 'end',
+        subtitle: 'Base 2 (Opt A) / Base 3–4 (Opts B/C) • Harbor & Markets',
+        driveTime: '~4.5 hrs from Jiaoxi via Freeways 5→3 (Opt A) or ~5–5.5 hrs from Hualien (Opt B)',
+        tips: [
+          'Pier-2 Art Center warehouses, rotating Great Harbor Bridge, 5-min ferry to Cijin Island, Lotus Pond pagodas, and Fo Guang Shan Buddha Museum.',
+          'Easy morning wildlife hike up Shoushan (Monkey Mountain) — wild Formosan rock macaques & city views (~2 hrs, ~200 m gain).',
+          'Evening food pick: Ruifeng Night Market (open Tue, Thu–Sun; skip Mon/Wed).'
+        ]
+      },
+      zuoying: {
+        id: 'zuoying',
+        name: 'Kaohsiung Zuoying HSR Station',
+        short: 'Zuoying HSR',
+        category: 'highlight',
+        lat: 22.6873, lon: 120.3075,
+        dx: -16, dy: -12, anchor: 'end',
+        subtitle: 'Southern THSR Terminus • Option C Car Return',
+        driveTime: '20 min north of downtown Kaohsiung',
+        tips: [
+          'The "south city" High Speed Rail terminus—1 hr 35 min bullet train straight back to Taipei.',
+          'Best drop-off point if you choose Option C (East Coast + Zuoying HSR).'
+        ]
+      },
+      tainan: {
+        id: 'tainan',
+        name: 'Tainan (Historic Food Capital)',
+        short: 'Tainan',
+        category: 'highlight',
+        lat: 22.9997, lon: 120.2270,
+        dx: -16, dy: 4, anchor: 'end',
+        subtitle: 'Day Trip from Kaohsiung (Zero Repacking)',
+        driveTime: '~50 min north from Kaohsiung (or 15-min HSR hop)',
+        tips: [
+          'Anping Old Fort & Anping Tree House (warehouse swallowed by giant banyan roots), newly restored Chihkan Tower, and lantern-lit Shennong Street.',
+          'Graze on fresh beef soup, shrimp rolls, and mango shaved ice, plus Garden Night Market (Thu/Sat/Sun) or Dadong Night Market (Mon/Tue/Fri).'
+        ]
+      },
+      fenqihu: {
+        id: 'fenqihu',
+        name: 'Fenqihu Old Street',
+        short: 'Fenqihu',
+        category: 'highlight',
+        lat: 23.5050, lon: 120.6945,
+        dx: -12, dy: -10, anchor: 'end', labelOnHover: true,
+        subtitle: 'Mid-Mountain Railway Bento Lunch Stop',
+        driveTime: '~2 hrs from Kaohsiung (45 min below Alishan)',
+        tips: [
+          'Historic timber railway town midway up Highway 18—perfect lunch break for railway bentos, fresh mountain wasabi, and a 45-min Fenqi Cedar walk.'
+        ]
+      },
+      alishan: {
+        id: 'alishan',
+        name: 'Alishan National Forest',
+        short: 'Alishan',
+        category: 'base',
+        lat: 23.5105, lon: 120.8025,
+        dx: 18, dy: -8, anchor: 'start',
+        subtitle: 'Base 3 (Opt A) / Base 4 (Opt B) • 2,200 m Cloud Forest',
+        driveTime: '~2.5–3 hrs from Kaohsiung via Hwy 18',
+        hike: { distance: '9–10 km (Mianyue to Br. 13) / 12.6 km (Tefuye)', gain: '~200–250 m / ~530–630 m', duration: '4–5 hrs', difficulty: 'Moderate', permit: 'No (to Bridge 13) / Yes for full 18 km Mianyue' },
+        tips: [
+          'Ride the early Zhushan Sunrise Train above the sea of clouds and giant 1,000-year-old red cypresses.',
+          'Teen-favorite hike: Mianyue Line (abandoned 1915 railway through mossy tunnels & trestle bridges; reopened Sept 2026; bring headlamps!).',
+          'Permit-free alternative: Tefuye Historic Trail (mossy cedar logging sleepers + Tsou forest path).'
+        ]
+      },
+      tataka: {
+        id: 'tataka',
+        name: 'Tataka — Mt. Lulin & Mt. Linzhi (Yushan NP)',
+        short: 'Tataka (Yushan Views)',
+        category: 'hike',
+        lat: 23.4870, lon: 120.8895,
+        dx: 18, dy: 16, anchor: 'start', leader: true,
+        subtitle: 'Permit-Free Yushan Panorama Hike + Hwy 21 Pass',
+        driveTime: '40 min east of Alishan on Hwy 18',
+        hike: { distance: '~10.6 km loop', gain: '~500 m', duration: '4.5–5.5 hrs', difficulty: 'Moderate', permit: 'No' },
+        alert: 'Highway 21 (Tataka → Sun Moon Lake) is open daily 07:00–17:30 (closed nightly). If rainy, take the easy all-freeway backup from Alishan via Chiayi → Freeway 3 → Sun Moon Lake (~3 hrs).',
+        tips: [
+          'Climb to 2,862 m past Lulin Observatory with sweeping views of Taiwan’s highest peak, Yushan (Jade Mountain, 3,952 m)—no climbing permit needed.'
+        ]
+      },
+      sun_moon_lake: {
+        id: 'sun_moon_lake',
+        name: 'Sun Moon Lake (Nantou Highlands)',
+        short: 'Sun Moon Lake',
+        category: 'base',
+        lat: 23.8580, lon: 120.9160,
+        dx: 18, dy: 4, anchor: 'start',
+        subtitle: 'Base 4 (Option A) • Lakeside Cycling & Mountain Gateway',
+        driveTime: '~3.5 hrs from Alishan via Tataka Hwy 21 (07:00–17:30) or ~3 hrs via Freeway 3',
+        hike: { distance: 'Lake Bikeway + Maolan Trail (~6–10 km)', gain: '~200 m', duration: '2–3 hrs', difficulty: 'Easy', permit: 'No' },
+        tips: [
+          'Iconic lakeside bikeway (Xiangshan → Shuishe), lake ferry + Sun Moon Lake Ropeway, and Ita Thao Indigenous lakeside market.',
+          'Explore historic Checheng timber station on the newly reopened Jiji Railway Line (reopened June 2026).',
+          'Only ~1.5 hrs up quiet Monday-morning Hwy 14A to optional 3,000 m+ Hehuanshan hikes before dropping the car at Taichung HSR.'
+        ]
+      },
+      chiayi_hsr: {
+        id: 'chiayi_hsr',
+        name: 'Chiayi HSR Station',
+        short: 'Chiayi HSR',
+        category: 'highlight',
+        lat: 23.4595, lon: 120.3233,
+        dx: -16, dy: 4, anchor: 'end',
+        subtitle: 'Option B Car Drop-Off → 1h 25m Bullet Train',
+        driveTime: '~1.5 hrs downhill from Alishan',
+        tips: [
+          'Zero-backtracking drop-off after Alishan in Option B (Avis, Budget, Chailease, Carplus all operate right at the HSR station).',
+          'High Speed Rail zips straight to Taipei Main Station in ~1 hr 25 min (book 29 days prior).'
+        ]
+      },
+      hehuanshan: {
+        id: 'hehuanshan',
+        name: 'Hehuanshan & Cingjing (3,000 m+ Option)',
+        short: 'Hehuanshan (3,422 m)',
+        category: 'hike',
+        lat: 24.1610, lon: 121.2815,
+        dx: -16, dy: -10, anchor: 'end',
+        subtitle: 'High-Alpine Peaks Above the Clouds (Western Side)',
+        driveTime: '~1.5 hrs from Sun Moon Lake up Hwy 14A; ~2 hrs west to Taichung HSR',
+        hike: { distance: '4–5 km (North Peak) / 5.8 km (East+Main)', gain: '~450–500 m (North) / ~540 m (East+Main)', duration: '3.5–4.5 hrs', difficulty: 'Moderate (non-technical)', permit: 'No' },
+        alert: 'Skip Hehuan West Peak (>1,000 m ups/downs, 8–10 hrs, complex). In Option A you tackle this on a quiet Monday morning (Oct 18) after acclimatizing at Alishan & Sun Moon Lake—start by 07:30–08:00 AM before afternoon fog, and descend west to Taichung HSR (not east down Hwy 8).',
+        tips: [
+          'Provincial Hwy 14A drives up to 3,275 m (Wuling Pass), so you walk high alpine ridges without multi-day backpacking.',
+          'Bring warm layers (5–12°C in Oct); avoid Saturday/Sunday when trailhead parking fills early.'
+        ]
+      },
+      taichung_hsr: {
+        id: 'taichung_hsr',
+        name: 'Taichung HSR Station',
+        short: 'Taichung HSR',
+        category: 'highlight',
+        lat: 24.1118, lon: 120.6157,
+        dx: -16, dy: 4, anchor: 'end',
+        subtitle: 'Option A Car Drop-Off → 50m Bullet Train',
+        driveTime: '~1h 15m from Sun Moon Lake (or ~2 hrs from Hehuanshan)',
+        tips: [
+          'Fastest HSR drop-off point for Option A (No East Coast)—just 50 min by bullet train straight to Taipei Main Station.'
+        ]
+      },
+      taipei: {
+        id: 'taipei',
+        name: 'Taipei City (Car-Free Finale)',
+        short: 'Taipei',
+        category: 'base',
+        lat: 25.0478, lon: 121.5170,
+        dx: -24, dy: 26, anchor: 'end', leader: true,
+        subtitle: 'Base 5 • Neon Youth Culture, Markets & Finale',
+        driveTime: 'Arrive Mon Oct 18 via THSR (no car needed — MRT & buses)',
+        tips: [
+          '4 nights at the end (Mon Oct 18 – Fri Oct 22) + full bonus final day before your 23:30 flight via 35-min Airport MRT.',
+          'Teens & markets: Ximending (sneakers, anime, arcades), Dadaocheng/Dihua St, Taipei 101 + Elephant Mountain sunset, Raohe & Ningxia Night Markets.',
+          'Staying Tue–Fri neatly clears Monday museum/Maokong Gondola closures.'
+        ]
+      },
+      yangmingshan: {
+        id: 'yangmingshan',
+        name: 'Yangmingshan (Qixingshan Volcano)',
+        short: 'Yangmingshan',
+        category: 'hike',
+        lat: 25.1707, lon: 121.5533,
+        dx: 0, dy: -16, anchor: 'middle',
+        subtitle: 'Taipei’s Highest Volcano + October Silvergrass',
+        driveTime: '~45–60 min by MRT + Park Bus from Taipei',
+        hike: { distance: '~6–8 km point-to-point', gain: '~400–500 m', duration: '3.5–5 hrs', difficulty: 'Moderate', permit: 'No' },
+        tips: [
+          'Hike from steaming Xiaoyoukeng sulfur fumaroles over Qixingshan (1,120 m) down to Qingtiangang Grassland where wild water buffalo graze.',
+          'October is peak blooming silvergrass season across the volcanic ridges.',
+          'Note: Beitou Public Hot Spring & Museum have had extended 2026–2027 renovations—use a private Beitou resort if soaking.'
+        ]
+      }
+    };
+
+    const VARIANTS = {
+      no_east: {
+        id: 'no_east',
+        label: 'Option A: No East Coast (West & Mountains)',
+        badge: 'Option A (Zero Quake Roads) • 17 Nights • Drop Car Taichung HSR (50m Train)',
+        summary: '5 bases • 17 nights (Oct 5–22) • Zero quake roads',
+        activePois: ['tpe','yilan','kavalan','teapot','matcha','taipingshan','kaohsiung','tainan','fenqihu','alishan','tataka','sun_moon_lake','hehuanshan','taichung_hsr','taipei','yangmingshan'],
+        baseOrder: [
+          { id: 'yilan', num: 1, nights: '3 nights (Oct 5–8)' },
+          { id: 'kaohsiung', num: 2, nights: '4 nights (Oct 8–12 • Double Ten)' },
+          { id: 'alishan', num: 3, nights: '3 nights (Oct 12–15)' },
+          { id: 'sun_moon_lake', num: 4, nights: '3 nights (Oct 15–18)' },
+          { id: 'taipei', num: 5, nights: '4 nights + Oct 22 (Oct 18–22)' }
+        ],
+        stops: [
+          { id: 'tpe', role: 'Arrive TPE 06:30 AM & Rent Car', meta: 'Tue Oct 5 • 1.5h drive to Jiaoxi' },
+          { id: 'yilan', base: 1, role: 'Base 1: Yilan / Jiaoxi', meta: '3 nights (Oct 5–8) • Midweek' },
+          { id: 'kavalan', role: 'Kavalan Whisky Distillery', meta: 'Wed Oct 6 • 25 min taxi' },
+          { id: 'teapot', role: 'Hike: Teapot Mtn + Jiufen', meta: 'Thu Oct 7 opt • ~480 m gain' },
+          { id: 'taipingshan', role: 'Hike: Taipingshan Beech', meta: 'Thu Oct 7 opt • ~400 m gain' },
+          { id: 'kaohsiung', base: 2, role: 'Base 2: Kaohsiung', meta: '4 nights (Oct 8–12) • Double Ten' },
+          { id: 'tainan', role: 'Tainan Day Trip (National Day)', meta: 'Sun Oct 10 • 50 min each way' },
+          { id: 'alishan', base: 3, role: 'Base 3: Alishan Forest', meta: '3 nights (Oct 12–15) • Midweek' },
+          { id: 'tataka', role: 'Hike: Tataka Lulin–Linzhi', meta: 'Thu Oct 14 • ~500 m gain, no permit' },
+          { id: 'sun_moon_lake', base: 4, role: 'Base 4: Sun Moon Lake', meta: '3 nights (Oct 15–18) • Bike & tea' },
+          { id: 'hehuanshan', role: 'Hike: Hehuanshan (3,422 m)', meta: 'Mon Oct 18 AM • Quiet Monday' },
+          { id: 'taichung_hsr', role: 'Return Car at Taichung HSR', meta: 'Mon Oct 18 • 50m train' },
+          { id: 'taipei', base: 5, role: 'Base 5: Taipei (Car-Free)', meta: '4 nights (Oct 18–22) • 23:30 flight' },
+          { id: 'yangmingshan', role: 'Hike: Yangmingshan Volcano', meta: 'Tue Oct 19 • ~450 m gain' }
+        ],
+        driveCoords: [
+          [121.233, 25.078], [121.40, 24.98], [121.62, 24.99], [121.75, 24.89],
+          [121.772, 24.828], [121.62, 24.99], [121.38, 24.95], [121.05, 24.75],
+          [120.72, 24.30], [120.66, 23.95], [120.52, 23.55], [120.38, 23.10],
+          [120.34, 22.82], [120.301, 22.627],
+          [120.35, 22.90], [120.42, 23.22], [120.50, 23.40],
+          [120.695, 23.505], [120.803, 23.511], [120.890, 23.487],
+          [120.88, 23.62], [120.86, 23.75], [120.916, 23.858],
+          [120.95, 23.97], [120.75, 24.02], [120.616, 24.112]
+        ],
+        spurCoords: [
+          [[121.772, 24.828], [121.692, 24.715]],
+          [[121.772, 24.828], [121.84, 24.94], [121.95, 25.02], [121.858, 25.110]],
+          [[121.772, 24.828], [121.61, 24.64], [121.536, 24.496]],
+          [[120.301, 22.627], [120.26, 22.84], [120.227, 23.000]],
+          [[120.916, 23.858], [120.97, 23.97], [121.163, 24.058], [121.282, 24.161]],
+          [[121.517, 25.048], [121.553, 25.171]]
+        ],
+        hsrCoords: [
+          [120.616, 24.112], [120.92, 24.65], [121.215, 25.013], [121.517, 25.048]
+        ],
+        schedule: [
+          { base: 'Base 1: Yilan — Jiaoxi Hot Springs (3 Nights • Tue Oct 5 – Fri Oct 8)', badge: '100% Midweek', days: [
+            '<strong>Tue Oct 5 (Landing &amp; Unwind):</strong> Land TPE 06:30 AM &rarr; breakfast &amp; coffee &rarr; pick up mid-size SUV (~08:30–09:00 AM) &rarr; ~1.5 hr drive via Freeways 3 &rarr; 5 to Jiaoxi hot-spring hotel.',
+            '<strong>Wed Oct 6 (Kavalan &amp; Chill):</strong> Morning/midday at <strong>Kavalan Whisky Distillery</strong> (20–25 min taxi/Uber; free tour, 18+ DIY blending NTD 1,800, Mr. Brown Caf&eacute; for teens). Afternoon hot springs &amp; <strong>Luodong Night Market</strong>.',
+            '<strong>Thu Oct 7 (Big Hike &le;800 m):</strong> Pick one: <strong>Teapot Mtn + Banpingshan Loop</strong> (~480 m gain, 4 hrs) + <strong>Jiufen Old Street</strong>; <em>or</em> <strong>Matcha Mountain</strong> (~770 m gain, 5 hrs); <em>or</em> <strong>Taipingshan Taiwan Beech + Cueifong Lake</strong> (~400 m gain, 5–6 hrs, golden Oct leaves).'
+          ]},
+          { base: 'Base 2: Kaohsiung w/ Tainan Day Trip (4 Nights • Fri Oct 8 – Tue Oct 12)', badge: 'Double Ten Sheltered', days: [
+            '<strong>Fri Oct 8 (Transfer):</strong> Leave Jiaoxi ~08:00 AM ahead of holiday rush via Freeways 5 &rarr; 3 south (~4.5 hrs wheel time; optional Lukang lunch stop). Evening at <strong>Pier-2 Art Center</strong> &amp; Great Harbor Bridge.',
+            '<strong>Sat Oct 9 (Harbor &amp; Monkeys):</strong> Morning hike on <strong>Shoushan / Monkey Mountain</strong> (~200 m gain, wild macaques) + 5-min ferry to <strong>Cijin Island</strong> + Lotus Pond + <strong>Ruifeng Night Market</strong>.',
+            '<strong>Sun Oct 10 (Double Ten — Tainan Day Trip):</strong> 50-min drive (or 15-min HSR hop) to Tainan: <strong>Anping Tree House</strong>, restored Chihkan Tower, Shennong St, beef soup, <strong>Garden Night Market</strong> &amp; National Day fireworks/festivities.',
+            '<strong>Mon Oct 11 (Holiday Monday — Open!):</strong> Relaxed day at monumental <strong>Fo Guang Shan Buddha Museum</strong> (40 min drive) or harbor cafés while holiday traffic heads north.'
+          ]},
+          { base: 'Base 3: Alishan National Forest (3 Nights • Tue Oct 12 – Fri Oct 15)', badge: '100% Midweek', days: [
+            '<strong>Tue Oct 12 (Up to 2,200 m):</strong> Quiet Tuesday drive up Hwy 18 via <strong>Fenqihu</strong> (railway bento lunch + Fenqi Cedar Trail) &rarr; afternoon <strong>Giant Tree Plank Trails</strong> &amp; Sisters Ponds.',
+            '<strong>Wed Oct 13 (Sunrise + Mianyue Line):</strong> Early <strong>Zhushan Sunrise Train</strong> &rarr; <strong>Mianyue Line</strong> abandoned 1915 railway hike through mossy tunnels (bring headlamps!) &amp; trestle bridges (~200–300 m gain; 4–5 hrs permit-free to Bridge 13, or full 18 km w/ free permit 5–60 days ahead).',
+            '<strong>Thu Oct 14 (Yushan Views — No Permit):</strong> <strong>Tataka Mt. Lulin &amp; Mt. Linzhi Loop</strong> (40 min up Hwy 18; ~10.6 km, ~500 m gain, 4.5–5.5 hrs, 2,862 m max, panoramic views of 3,952 m Yushan!) — or <strong>Tefuye Historic Trail</strong> (~530–630 m gain).'
+          ]},
+          { base: 'Base 4: Sun Moon Lake / Nantou Highlands (3 Nights • Fri Oct 15 – Mon Oct 18)', badge: 'Lakes &amp; 3,000 m Option', days: [
+            '<strong>Fri Oct 15 (Hwy 21 Parkway):</strong> Drive Alishan &rarr; Tataka &rarr; scenic Hwy 21 (open 07:00–17:30) north to Sun Moon Lake (~3.5 hrs; or ~3 hrs via Freeway 3 if rainy). Evening at Ita Thao market.',
+            '<strong>Sat Oct 16 (Easy Lake &amp; Tea):</strong> Cycle <strong>Sun Moon Lake Bikeway</strong>, ferry + Ropeway, gentle <strong>Maolan Mountain Tea Trail</strong> (~200 m gain).',
+            '<strong>Sun Oct 17 (Timber Rail &amp; Chill):</strong> Explore historic <strong>Checheng Station</strong> on the reopened Jiji Line (or shift up to Cingjing before Hehuanshan).',
+            '<strong>Mon Oct 18 (Quiet Monday 3,000 m + HSR):</strong> Early 06:30 AM drive up empty Monday Hwy 14A to hike <strong>Hehuan North Peak (3,422 m, ~450–500 m gain)</strong> or <strong>East + Main Peak</strong> (or relax lakeside!) &rarr; drive west to <strong>Taichung HSR</strong>, return car, ride 50-min HSR to Taipei.'
+          ]},
+          { base: 'Base 5: Taipei Car-Free Finale (4 Nights + Full Fri Oct 22 • Mon Oct 18 – Fri Oct 22)', badge: 'Car-Free MRT', days: [
+            '<strong>Mon Oct 18 Eve:</strong> Arrive Taipei Main via HSR, check in, neon <strong>Ximending</strong> &amp; <strong>Raohe Night Market</strong>.',
+            '<strong>Tue Oct 19 (Volcanic Silvergrass Hike):</strong> MRT + bus to <strong>Yangmingshan</strong>: hike <strong>Qixingshan (1,120 m) &rarr; Qingtiangang Grassland</strong> (~400–500 m gain, Oct silvergrass &amp; buffalo) + <strong>Ningxia Night Market</strong>.',
+            '<strong>Wed Oct 20 (Historic &amp; Skyline):</strong> Dadaocheng / Dihua Street, Longshan Temple, CKS Memorial, <strong>Taipei 101</strong> + sunset climb up <strong>Elephant Mountain</strong>.',
+            '<strong>Thu Oct 21 (Tea Hills &amp; Museums):</strong> <strong>Maokong Gondola</strong> &amp; tea trails (open Tue–Sun) and/or <strong>National Palace Museum</strong> + Din Tai Fung farewell feast.',
+            '<strong>Fri Oct 22 (Full Bonus Day &rarr; 23:30 Flight):</strong> Store bags at hotel, Yongkang/Zhongshan shopping, optional private Beitou soak, then take the 35-min <strong>Airport MRT Express (~20:00–20:30)</strong> straight to TPE.'
+          ]}
+        ]
+      },
+      with_east: {
+        id: 'with_east',
+        label: 'Option B: Full Island (With East Coast & Taroko)',
+        badge: 'Option B (Full Island) • 17 Nights • Drop Car Chiayi HSR (1h25 Train)',
+        summary: '5 bases • 17 nights (Oct 5–22) • East Coast + Alishan',
+        activePois: ['tpe','yilan','kavalan','teapot','matcha','taipingshan','qingshui','taroko','hualien','mataian','walami','chishang','duoliang','kaohsiung','tainan','fenqihu','alishan','tataka','chiayi_hsr','taipei','yangmingshan','sanxiantai'],
+        baseOrder: [
+          { id: 'yilan', num: 1, nights: '3 nights (Oct 5–8)' },
+          { id: 'hualien', num: 2, nights: '4 nights (Oct 8–12 • Double Ten)' },
+          { id: 'kaohsiung', num: 3, nights: '3 nights (Oct 12–15)' },
+          { id: 'alishan', num: 4, nights: '3 nights (Oct 15–18)' },
+          { id: 'taipei', num: 5, nights: '4 nights + Oct 22 (Oct 18–22)' }
+        ],
+        stops: [
+          { id: 'tpe', role: 'Arrive TPE 06:30 AM & Rent Car', meta: 'Tue Oct 5 • 1.5h drive to Jiaoxi' },
+          { id: 'yilan', base: 1, role: 'Base 1: Yilan / Jiaoxi', meta: '3 nights (Oct 5–8) • Midweek' },
+          { id: 'kavalan', role: 'Kavalan Whisky Distillery', meta: 'Wed Oct 6 • 25 min taxi' },
+          { id: 'teapot', role: 'Hike: Teapot Mtn + Jiufen', meta: 'Thu Oct 7 opt • ~480 m gain' },
+          { id: 'qingshui', role: 'Suhua Hwy & Qingshui Cliffs', meta: 'Fri Oct 8 AM • Early departure' },
+          { id: 'hualien', base: 2, role: 'Base 2: Hualien', meta: '4 nights (Oct 8–12) • Double Ten' },
+          { id: 'taroko', role: 'Taroko (Dekalun / Hwy 8)', meta: 'Oct 9–11 • Gates often relaxed' },
+          { id: 'walami', role: 'Optional Hike: Walami Trail', meta: 'Oct 10/11 opt • ~350 m gain' },
+          { id: 'chishang', role: 'Chishang Golden Rice', meta: 'Tue Oct 12 • Lunch & e-bike' },
+          { id: 'kaohsiung', base: 3, role: 'Base 3: Kaohsiung', meta: '3 nights (Oct 12–15) • Midweek' },
+          { id: 'tainan', role: 'Tainan Day Trip', meta: 'Thu Oct 14 • Garden Night Market' },
+          { id: 'alishan', base: 4, role: 'Base 4: Alishan Forest', meta: '3 nights (Oct 15–18) • Mianyue' },
+          { id: 'tataka', role: 'Hike: Tataka Lulin–Linzhi', meta: 'Sun Oct 17 • ~500 m gain, no permit' },
+          { id: 'chiayi_hsr', role: 'Return Car at Chiayi HSR', meta: 'Mon Oct 18 • 1h 25m train' },
+          { id: 'taipei', base: 5, role: 'Base 5: Taipei (Car-Free)', meta: '4 nights (Oct 18–22) • 23:30 flight' },
+          { id: 'yangmingshan', role: 'Hike: Yangmingshan Volcano', meta: 'Tue Oct 19 • ~450 m gain' }
+        ],
+        driveCoords: [
+          [121.233, 25.078], [121.40, 24.98], [121.62, 24.99], [121.75, 24.89],
+          [121.772, 24.828], [121.84, 24.60], [121.80, 24.46], [121.75, 24.30],
+          [121.658, 24.197], [121.622, 24.159], [121.602, 23.987],
+          [121.46, 23.75], [121.425, 23.675], [121.37, 23.50], [121.31, 23.33],
+          [121.220, 23.117], [121.15, 22.92], [121.14, 22.76], [120.961, 22.507],
+          [120.89, 22.35], [120.77, 22.25], [120.66, 22.26], [120.59, 22.37],
+          [120.45, 22.52], [120.301, 22.627],
+          [120.32, 22.85], [120.35, 23.10], [120.47, 23.38], [120.62, 23.44],
+          [120.695, 23.505], [120.803, 23.511], [120.62, 23.44], [120.47, 23.44],
+          [120.323, 23.460]
+        ],
+        spurCoords: [
+          [[121.772, 24.828], [121.692, 24.715]],
+          [[121.772, 24.828], [121.84, 24.94], [121.95, 25.02], [121.858, 25.110]],
+          [[121.772, 24.828], [121.61, 24.64], [121.536, 24.496]],
+          [[121.31, 23.33], [121.219, 23.315]],
+          [[120.301, 22.627], [120.26, 22.84], [120.227, 23.000]],
+          [[120.803, 23.511], [120.890, 23.487]],
+          [[121.517, 25.048], [121.553, 25.171]]
+        ],
+        hsrCoords: [
+          [120.323, 23.460], [120.45, 23.80], [120.616, 24.112],
+          [120.92, 24.65], [121.215, 25.013], [121.517, 25.048]
+        ],
+        schedule: [
+          { base: 'Base 1: Yilan — Jiaoxi Hot Springs (3 Nights • Tue Oct 5 – Fri Oct 8)', badge: '100% Midweek', days: [
+            '<strong>Tue Oct 5 – Thu Oct 7:</strong> Identical to Option A — TPE 06:30 AM arrival &rarr; Jiaoxi hot springs, <strong>Kavalan Distillery</strong>, and Teapot Mtn / Matcha Mtn / Taipingshan hike.'
+          ]},
+          { base: 'Base 2: Hualien (4 Nights • Fri Oct 8 – Tue Oct 12)', badge: 'Double Ten Sheltered', days: [
+            '<strong>Fri Oct 8 (Early Departure ~08:00 AM):</strong> Beat holiday traffic down daylight <strong>Suhua Hwy 9</strong> (+45m buffer) &rarr; <strong>Qingshui Cliffs (Chongde)</strong> &rarr; Hualien &amp; <strong>Dongdamen Night Market</strong>.',
+            '<strong>Sat Oct 9 – Mon Oct 11 (Local Exploration):</strong> Flexible <strong>Taroko Gorge</strong> day (Dekalun–Dali Trail without Hwy 8 gate, and/or Tianxiang &amp; Lushui when Double Ten relaxes Hwy 8 gates), <strong>Qixingtan Beach</strong> biking &amp; <strong>Liyu Lake</strong> kayaking, plus optional <strong>Walami Trail</strong> (~350 m gain, suspension bridges).'
+          ]},
+          { base: 'Base 3: Kaohsiung w/ Tainan Day Trip (3 Nights • Tue Oct 12 – Fri Oct 15)', badge: '100% Midweek', days: [
+            '<strong>Tue Oct 12 (Scenic Drive ~5–5.5 hrs wheel time):</strong> Quiet Tuesday East Rift Valley Hwy 9 (30 km/h Matai&rsquo;an bridge slow zone) &rarr; 2-hr lunch &amp; e-bike break in <strong>Chishang golden rice fields</strong> &rarr; Duoliang Station &rarr; South-Link Hwy 9 &rarr; Kaohsiung.',
+            '<strong>Wed Oct 13 – Thu Oct 14:</strong> Shoushan Monkey Mountain, Cijin Island, Ruifeng Night Market, and full <strong>Tainan Day Trip</strong> (Anping Tree House, Chihkan Tower, Garden Night Market Thu).'
+          ]},
+          { base: 'Base 4: Alishan National Forest (3 Nights • Fri Oct 15 – Mon Oct 18)', badge: 'Weekend — Book Early', days: [
+            '<strong>Fri Oct 15 – Sun Oct 17:</strong> Drive up Hwy 18 via <strong>Fenqihu</strong> &rarr; <strong>Zhushan Sunrise Train</strong> + <strong>Mianyue Line</strong> + <strong>Tataka Lulin–Linzhi Loop</strong> (or Tefuye Trail).',
+            '<strong>Mon Oct 18:</strong> Drive ~1.5 hrs down to <strong>Chiayi HSR</strong>, return car, ride 1 hr 25 min bullet train to Taipei.'
+          ]},
+          { base: 'Base 5: Taipei Car-Free Finale (4 Nights + Full Fri Oct 22 • Mon Oct 18 – Fri Oct 22)', badge: 'Car-Free MRT', days: [
+            '<strong>Mon Oct 18 – Fri Oct 22:</strong> Identical to Option A — Ximending, Yangmingshan Qixingshan silvergrass hike, Dadaocheng, Taipei 101 + Elephant Mountain, Maokong/NPM, and 23:30 TPE flight via Airport MRT.'
+          ]}
+        ]
+      },
+      east_zuoying: {
+        id: 'east_zuoying',
+        label: 'Option C: East Coast + Zuoying HSR',
+        badge: 'Option C (East Coast Focus) • 17 Nights • Drop Car Zuoying HSR (1h35 Train)',
+        summary: '5 bases • 17 nights (Oct 5–22) • Zuoying HSR return',
+        activePois: ['tpe','yilan','kavalan','teapot','matcha','taipingshan','qingshui','taroko','hualien','mataian','walami','chishang','sanxiantai','taitung','duoliang','kaohsiung','zuoying','tainan','taipei','yangmingshan'],
+        baseOrder: [
+          { id: 'yilan', num: 1, nights: '3 nights (Oct 5–8)' },
+          { id: 'hualien', num: 2, nights: '3 nights (Oct 8–11)' },
+          { id: 'taitung', num: 3, nights: '3 nights (Oct 11–14)' },
+          { id: 'kaohsiung', num: 4, nights: '4 nights (Oct 14–18)' },
+          { id: 'taipei', num: 5, nights: '4 nights + Oct 22 (Oct 18–22)' }
+        ],
+        stops: [
+          { id: 'tpe', role: 'Arrive TPE 06:30 AM & Rent Car', meta: 'Tue Oct 5 • 1.5h drive to Jiaoxi' },
+          { id: 'yilan', base: 1, role: 'Base 1: Yilan / Jiaoxi', meta: '3 nights (Oct 5–8) • Midweek' },
+          { id: 'kavalan', role: 'Kavalan Whisky Distillery', meta: 'Wed Oct 6 • 25 min taxi' },
+          { id: 'teapot', role: 'Hike: Teapot Mtn + Jiufen', meta: 'Thu Oct 7 opt • ~480 m gain' },
+          { id: 'qingshui', role: 'Suhua Hwy & Qingshui Cliffs', meta: 'Fri Oct 8 AM • Early departure' },
+          { id: 'hualien', base: 2, role: 'Base 2: Hualien', meta: '3 nights (Oct 8–11) • Taroko' },
+          { id: 'taroko', role: 'Taroko (Dekalun / Hwy 8)', meta: 'Oct 9–10 • Gates often relaxed' },
+          { id: 'walami', role: 'Hike: Walami Suspension Bridges', meta: 'Mon Oct 11 • ~350 m gain' },
+          { id: 'chishang', role: 'Chishang Golden Rice', meta: 'Oct 11–13 • Bike & bento' },
+          { id: 'taitung', base: 3, role: 'Base 3: Taitung / Dulan', meta: '3 nights (Oct 11–14) • Surf & coast' },
+          { id: 'duoliang', role: 'Duoliang Station & South-Link', meta: 'Thu Oct 14 • Coastal drive' },
+          { id: 'kaohsiung', base: 4, role: 'Base 4: Kaohsiung', meta: '4 nights (Oct 14–18) • Harbor' },
+          { id: 'tainan', role: 'Tainan Day Trip', meta: 'Oct 15–17 • 50 min each way' },
+          { id: 'zuoying', role: 'Return Car at Zuoying HSR', meta: 'Mon Oct 18 • 1h 35m train' },
+          { id: 'taipei', base: 5, role: 'Base 5: Taipei (Car-Free)', meta: '4 nights (Oct 18–22) • 23:30 flight' },
+          { id: 'yangmingshan', role: 'Hike: Yangmingshan Volcano', meta: 'Tue Oct 19 • ~450 m gain' }
+        ],
+        driveCoords: [
+          [121.233, 25.078], [121.40, 24.98], [121.62, 24.99], [121.75, 24.89],
+          [121.772, 24.828], [121.84, 24.60], [121.80, 24.46], [121.75, 24.30],
+          [121.658, 24.197], [121.622, 24.159], [121.602, 23.987],
+          [121.46, 23.75], [121.425, 23.675], [121.37, 23.50], [121.31, 23.33],
+          [121.220, 23.117], [121.229, 22.878], [121.14, 22.76], [120.961, 22.507],
+          [120.89, 22.35], [120.77, 22.25], [120.66, 22.26], [120.59, 22.37],
+          [120.45, 22.52], [120.301, 22.627], [120.308, 22.687]
+        ],
+        spurCoords: [
+          [[121.772, 24.828], [121.692, 24.715]],
+          [[121.772, 24.828], [121.84, 24.94], [121.95, 25.02], [121.858, 25.110]],
+          [[121.31, 23.33], [121.219, 23.315]],
+          [[120.301, 22.627], [120.26, 22.84], [120.227, 23.000]],
+          [[121.517, 25.048], [121.553, 25.171]]
+        ],
+        hsrCoords: [
+          [120.308, 22.687], [120.286, 22.925], [120.323, 23.460],
+          [120.45, 23.80], [120.616, 24.112], [120.92, 24.65],
+          [121.215, 25.013], [121.517, 25.048]
+        ],
+        schedule: [
+          { base: 'Base 1: Yilan — Jiaoxi (3 Nights • Tue Oct 5 – Fri Oct 8)', badge: 'Midweek', days: [
+            'TPE arrival 06:30 AM &rarr; Jiaoxi hot springs, <strong>Kavalan Distillery</strong>, Teapot / Matcha / Taipingshan hike.'
+          ]},
+          { base: 'Base 2: Hualien (3 Nights • Fri Oct 8 – Mon Oct 11)', badge: 'Double Ten', days: [
+            'Early Fri Suhua Hwy &rarr; Qingshui Cliffs, flexible Taroko Gorge, Qixingtan Beach &amp; Dongdamen Night Market.'
+          ]},
+          { base: 'Base 3: Taitung / Chishang / Dulan (3 Nights • Mon Oct 11 – Thu Oct 14)', badge: 'Short Drives', days: [
+            'Breaks up the East Coast cleanly: <strong>Walami Trail</strong> (~350 m gain, suspension bridges), <strong>Chishang golden rice fields</strong> e-bike, Dulan surf lessons, Tiehua Music Village.'
+          ]},
+          { base: 'Base 4: Kaohsiung w/ Tainan (4 Nights • Thu Oct 14 – Mon Oct 18)', badge: 'Zuoying HSR Drop', days: [
+            'Drive via Duoliang Station &amp; South-Link Hwy &rarr; Pier-2, Cijin, Shoushan Monkey Mountain, Tainan day trip, then drop car directly at <strong>Kaohsiung Zuoying HSR</strong> (1 hr 35 min bullet train to Taipei).'
+          ]},
+          { base: 'Base 5: Taipei Car-Free Finale (4 Nights + Full Fri Oct 22 • Mon Oct 18 – Fri Oct 22)', badge: 'Car-Free MRT', days: [
+            'Ximending, Yangmingshan Qixingshan silvergrass hike, Dadaocheng, Taipei 101 + Elephant Mountain, and Airport MRT to TPE for your 23:30 departure.'
+          ]}
+        ]
+      }
+    };
+
+    const HIKES_TABLE = [
+      { id: 'teapot', name: 'Teapot Mountain + Banpingshan Loop', region: 'NE Coast (Yilan)', dist: '~7.5 km', gain: '~480 m', time: '3.5–4.5 hrs', diff: 'Moderate', permit: 'No', note: 'Ocean views, rock-tunnel scramble, pair with Jiufen' },
+      { id: 'matcha', name: 'Matcha Mountain (Shengmu Trail)', region: 'Jiaoxi (Yilan)', dist: '~11.2 km', gain: '~770 m', time: '4.5–5.5 hrs', diff: 'Mod–Hard', permit: 'No', note: 'Reopened Nov 2026; lush green ridge right above Jiaoxi' },
+      { id: 'taipingshan', name: 'Taiwan Beech + Cueifong Lake Trails', region: 'Taipingshan (Yilan)', dist: '~11.5 km', gain: '~400 m', time: '5–6 hrs', diff: 'Easy–Mod', permit: 'No', note: 'Peak golden autumn leaves in mid-to-late October' },
+      { id: 'alishan', name: 'Alishan Mianyue Line (to Bridge 13)', region: 'Alishan', dist: '~9–10 km', gain: '~200–250 m', time: '4–5 hrs', diff: 'Moderate', permit: 'No (to Br. 13)', note: '1915 abandoned forest railway, tunnels & trestle bridges' },
+      { id: 'alishan', name: 'Tefuye Historic Trail', region: 'Alishan', dist: '~12.6 km', gain: '~530–630 m', time: '4–5 hrs', diff: 'Moderate', permit: 'No', note: 'Mossy cypress forest, old rail sleepers, Tsou history' },
+      { id: 'tataka', name: 'Tataka — Mt. Lulin & Mt. Linzhi Loop', region: 'Yushan NP (Alishan)', dist: '~10.6 km', gain: '~500 m', time: '4.5–5.5 hrs', diff: 'Moderate', permit: 'No', note: '2,862 m ridge past Lulin Observatory; Yushan (3,952 m) views' },
+      { id: 'sun_moon_lake', name: 'Sun Moon Lake Bikeway + Maolan Trail', region: 'Sun Moon Lake (Opt A)', dist: '~6–10 km', gain: '~200 m', time: '2–3 hrs', diff: 'Easy', permit: 'No', note: 'Iconic lakeside cycling + shady Assam tea-plantation ridge' },
+      { id: 'hehuanshan', name: 'Hehuan North Peak (or East + Main)', region: 'Cingjing / Central (Opt A)', dist: '~4–5 km', gain: '~450–500 m', time: '3.5–4.5 hrs', diff: 'Moderate', permit: 'No', note: '3,422 m "100 Peaks" summit above a sea of clouds' },
+      { id: 'taroko', name: 'Dekalun Trail → Dali Village', region: 'Taroko (Opt B)', dist: '~5.6 km', gain: '~800 m', time: '4–5 hrs', diff: 'Mod–Hard', permit: 'No', note: 'Outside Hwy 8 checkpoints; Truku mountain terrace views' },
+      { id: 'walami', name: 'Walami Trail (to Shanfeng / Jiaxin)', region: 'Yuli (Opts B/C)', dist: '~9 km', gain: '~350 m', time: '3–3.5 hrs', diff: 'Easy–Mod', permit: 'No (to 4.5 km)', note: 'Jungle suspension bridges & waterfalls' },
+      { id: 'yangmingshan', name: 'Qixingshan → Qingtiangang Grassland', region: 'Yangmingshan (Taipei)', dist: '~6–8 km', gain: '~400–500 m', time: '3.5–5 hrs', diff: 'Moderate', permit: 'No', note: 'Steaming volcanic fumaroles, October silvergrass, buffalo' }
+    ];
+
+    const LAYERS = [
+      { id: 'base', label: 'Sleeping Bases' },
+      { id: 'hike', label: 'Hikes ≤800 m' },
+      { id: 'highlight', label: 'Highlights & Kavalan' },
+      { id: 'alert', label: 'Road / Quake Alerts' }
+    ];
+
+    const PAGES = [
+      { id: 'map', label: 'Interactive Map' },
+      { id: 'itinerary', label: 'Full Itinerary (Oct 5–22)' },
+      { id: 'hikes', label: 'Hikes ≤800 m & 3,000 m' },
+      { id: 'tips', label: 'Kavalan, Roads & Tips' }
+    ];
+
+    const state = {
+      page: 'map',
+      variant: 'no_east',
+      selectedId: 'yilan',
+      hoveredId: null,
+      layers: { base: true, hike: true, highlight: true, alert: true },
+      viewBox: { x: 0, y: 0, w: 560, h: 860 }
+    };
+
+    // Theme toggle
+    function syncThemeBtn() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').textContent = dark ? '\u2600' : '\u263E';
+      document.getElementById('theme-label').textContent = dark ? 'Light' : 'Dark';
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('tw2027_theme', dark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeBtn();
+    });
+    syncThemeBtn();
+
+    // DOM Elements
+    const pageNavEl = document.getElementById('page-nav');
+    const viewEls = {
+      map: document.getElementById('view-map'),
+      itinerary: document.getElementById('view-itinerary'),
+      hikes: document.getElementById('view-hikes'),
+      tips: document.getElementById('view-tips')
+    };
+    const svgEl = document.getElementById('taiwan-map');
+    const countiesLayer = document.getElementById('layer-counties');
+    const routesLayer = document.getElementById('layer-routes');
+    const leadersLayer = document.getElementById('layer-leaders');
+    const markersLayer = document.getElementById('layer-markers');
+    const countyHoverEl = document.getElementById('county-hover');
+    const routeTabsEl = document.getElementById('route-tabs');
+    const layerPillsEl = document.getElementById('layer-pills');
+    const mapRouteBadgeEl = document.getElementById('map-route-badge');
+    const detailCardEl = document.getElementById('detail-card');
+    const stopsListEl = document.getElementById('stops-list');
+    const routeSummaryPillEl = document.getElementById('route-summary-pill');
+    const itinSubtabsEl = document.getElementById('itin-subtabs');
+    const itinContentEl = document.getElementById('itin-content');
+    const hikesTableBodyEl = document.getElementById('hikes-table-body');
+
+    function switchPage(pageId) {
+      state.page = pageId;
+      Object.entries(viewEls).forEach(([k, el]) => {
+        el.classList.toggle('hidden', k !== pageId);
+      });
+      renderPageNav();
+      if (pageId === 'itinerary') renderItineraryView();
+      if (pageId === 'hikes') renderHikesTable();
+      if (pageId === 'map') renderAll();
+    }
+
+    function renderPageNav() {
+      pageNavEl.innerHTML = '';
+      PAGES.forEach(p => {
+        const active = state.page === p.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition shrink-0'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--sidebar)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition shrink-0';
+        btn.textContent = p.label;
+        btn.addEventListener('click', () => switchPage(p.id));
+        pageNavEl.appendChild(btn);
+      });
+    }
+
+    function renderItineraryView() {
+      itinSubtabsEl.innerHTML = '';
+      Object.values(VARIANTS).forEach(v => {
+        const active = state.variant === v.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)] transition shrink-0'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-transparent text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] transition shrink-0';
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => {
+          state.variant = v.id;
+          if (!v.activePois.includes(state.selectedId)) {
+            state.selectedId = v.baseOrder[0].id;
+          }
+          renderItineraryView();
+        });
+        itinSubtabsEl.appendChild(btn);
+      });
+
+      const v = VARIANTS[state.variant];
+      itinContentEl.innerHTML = v.schedule.map(block => `
+        <div class="p-3.5 rounded-xl bg-[var(--sidebar)] border border-[var(--card-border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${block.base}</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${block.badge}</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed">
+            ${block.days.map(d => `<li class="flex items-start gap-2"><span class="text-[var(--primary)] mt-1 leading-none">&bull;</span><span>${d}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('itin-jump-map').addEventListener('click', () => {
+      switchPage('map');
+    });
+
+    function renderHikesTable() {
+      hikesTableBodyEl.innerHTML = '';
+      HIKES_TABLE.forEach(h => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[var(--sidebar)] transition';
+        tr.innerHTML = `
+          <td class="py-2 pr-3 font-semibold"><button type="button" class="text-left text-[var(--link)] hover:underline">${h.name}</button></td>
+          <td class="py-2 px-2 text-[var(--muted-foreground)]">${h.region}</td>
+          <td class="py-2 px-2">${h.dist}</td>
+          <td class="py-2 px-2 font-medium">${h.gain}</td>
+          <td class="py-2 px-2">${h.time}</td>
+          <td class="py-2 px-2">${h.diff}</td>
+          <td class="py-2 px-2">${h.permit}</td>
+          <td class="py-2 pl-2 text-[var(--muted-foreground)]">${h.note}</td>
+        `;
+        tr.querySelector('button').addEventListener('click', () => {
+          state.selectedId = h.id;
+          if (!VARIANTS[state.variant].activePois.includes(h.id)) {
+            const match = Object.values(VARIANTS).find(v => v.activePois.includes(h.id));
+            if (match) state.variant = match.id;
+          }
+          switchPage('map');
+        });
+        hikesTableBodyEl.appendChild(tr);
+      });
+    }
+
+    function svgElCreate(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      return el;
+    }
+
+    function renderCounties() {
+      countiesLayer.innerHTML = '';
+      COUNTIES.forEach(c => {
+        const path = svgElCreate('path', {
+          d: c.d,
+          class: 'county-path',
+          'data-name': c.name
+        });
+        path.addEventListener('mouseenter', () => {
+          countyHoverEl.textContent = c.name;
+          countyHoverEl.style.opacity = '1';
+        });
+        path.addEventListener('mouseleave', () => {
+          countyHoverEl.style.opacity = '0';
+        });
+        countiesLayer.appendChild(path);
+      });
+    }
+
+    function coordsToPointsStr(coords) {
+      return coords.map(([lon, lat]) => {
+        const [x, y] = proj(lon, lat);
+        return `${x},${y}`;
+      }).join(' ');
+    }
+
+    function renderControls() {
+      routeTabsEl.innerHTML = '';
+      Object.values(VARIANTS).forEach(v => {
+        const active = state.variant === v.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition shrink-0'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--sidebar)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition shrink-0';
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => {
+          state.variant = v.id;
+          if (!v.activePois.includes(state.selectedId)) {
+            state.selectedId = v.baseOrder[0].id;
+          }
+          renderAll();
+        });
+        routeTabsEl.appendChild(btn);
+      });
+
+      layerPillsEl.innerHTML = '';
+      LAYERS.forEach(l => {
+        const on = state.layers[l.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(on));
+        btn.className = on
+          ? 'px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] transition inline-flex items-center gap-1.5'
+          : 'px-2.5 py-1 rounded-full text-xs font-medium bg-transparent text-[var(--muted-foreground)] border border-[var(--border)] opacity-60 hover:opacity-100 transition inline-flex items-center gap-1.5';
+        const dotColor =
+          l.id === 'base' ? 'var(--chart-1)' :
+          l.id === 'hike' ? 'var(--chart-3)' :
+          l.id === 'highlight' ? 'var(--chart-4)' : 'var(--warning)';
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background:${dotColor}"></span><span>${l.label}</span>`;
+        btn.addEventListener('click', () => {
+          state.layers[l.id] = !state.layers[l.id];
+          renderAll();
+        });
+        layerPillsEl.appendChild(btn);
+      });
+
+      const variant = VARIANTS[state.variant];
+      mapRouteBadgeEl.textContent = variant.badge;
+      routeSummaryPillEl.textContent = variant.summary;
+    }
+
+    function renderRoutes() {
+      routesLayer.innerHTML = '';
+      const v = VARIANTS[state.variant];
+
+      const mrtLink = svgElCreate('polyline', {
+        points: coordsToPointsStr([[121.517, 25.048], [121.233, 25.078]]),
+        fill: 'none',
+        stroke: 'var(--chart-2)',
+        'stroke-width': 2.2,
+        'stroke-dasharray': '3 3',
+        opacity: 0.75
+      });
+      routesLayer.appendChild(mrtLink);
+
+      v.spurCoords.forEach(spur => {
+        routesLayer.appendChild(svgElCreate('polyline', {
+          points: coordsToPointsStr(spur),
+          fill: 'none',
+          stroke: 'var(--muted-foreground)',
+          'stroke-width': 2,
+          'stroke-dasharray': '4 4',
+          'stroke-linecap': 'round',
+          opacity: 0.8
+        }));
+      });
+
+      const drivePts = coordsToPointsStr(v.driveCoords);
+      routesLayer.appendChild(svgElCreate('polyline', {
+        points: drivePts,
+        fill: 'none',
+        stroke: 'var(--card)',
+        'stroke-width': 5.6,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+        opacity: 0.75
+      }));
+      routesLayer.appendChild(svgElCreate('polyline', {
+        points: drivePts,
+        fill: 'none',
+        stroke: 'var(--chart-1)',
+        'stroke-width': 3.2,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+        'marker-mid': 'url(#arrow-drive)',
+        opacity: 0.95
+      }));
+
+      const hsrPts = coordsToPointsStr(v.hsrCoords);
+      routesLayer.appendChild(svgElCreate('polyline', {
+        points: hsrPts,
+        fill: 'none',
+        stroke: 'var(--card)',
+        'stroke-width': 5.2,
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+        opacity: 0.7
+      }));
+      routesLayer.appendChild(svgElCreate('polyline', {
+        points: hsrPts,
+        fill: 'none',
+        stroke: 'var(--chart-2)',
+        'stroke-width': 3.2,
+        'stroke-dasharray': '9 5',
+        'stroke-linejoin': 'round',
+        'stroke-linecap': 'round',
+        opacity: 0.95
+      }));
+    }
+
+    function getBaseNumForPoi(poiId) {
+      const v = VARIANTS[state.variant];
+      const hit = v.baseOrder.find(b => b.id === poiId);
+      return hit ? hit.num : null;
+    }
+
+    function renderMarkers() {
+      leadersLayer.innerHTML = '';
+      markersLayer.innerHTML = '';
+      const v = VARIANTS[state.variant];
+      const isZoomedNorth = state.viewBox.w < 360;
+
+      const visiblePois = Object.values(POIS).filter(p => {
+        const baseNum = getBaseNumForPoi(p.id);
+        const effCat = baseNum ? 'base' : (p.category === 'base' ? 'highlight' : p.category);
+        return state.layers[effCat];
+      });
+
+      visiblePois.sort((a, b) => {
+        if (a.id === state.selectedId) return 1;
+        if (b.id === state.selectedId) return -1;
+        const ab = getBaseNumForPoi(a.id) ? 1 : 0;
+        const bb = getBaseNumForPoi(b.id) ? 1 : 0;
+        return ab - bb;
+      });
+
+      visiblePois.forEach(p => {
+        const [x, y] = proj(p.lon, p.lat);
+        const baseNum = getBaseNumForPoi(p.id);
+        const isActiveInVariant = v.activePois.includes(p.id);
+        const isSelected = state.selectedId === p.id;
+        const isHovered = state.hoveredId === p.id;
+        const effCat = baseNum ? 'base' : (p.category === 'base' ? 'highlight' : p.category);
+        const opacity = isActiveInVariant || isSelected ? 1 : 0.36;
+
+        const g = svgElCreate('g', {
+          transform: `translate(${x}, ${y})`,
+          style: `cursor:pointer; opacity:${opacity};`,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': p.name
+        });
+
+        if (isSelected) {
+          g.appendChild(svgElCreate('circle', {
+            cx: 0, cy: 0, r: baseNum ? 13 : 10,
+            fill: 'none',
+            stroke: 'var(--primary)',
+            'stroke-width': 2.2,
+            class: 'pulse-ring'
+          }));
+          g.appendChild(svgElCreate('circle', {
+            cx: 0, cy: 0, r: baseNum ? 15 : 12,
+            fill: 'none',
+            stroke: 'var(--primary)',
+            'stroke-width': 2,
+            opacity: 0.9
+          }));
+        }
+
+        if (baseNum) {
+          g.appendChild(svgElCreate('circle', {
+            cx: 0, cy: 0, r: 11,
+            fill: 'var(--chart-1)',
+            stroke: 'var(--card)',
+            'stroke-width': 2.4
+          }));
+          const numText = svgElCreate('text', {
+            x: 0, y: 4.2,
+            'text-anchor': 'middle',
+            'font-size': 12,
+            'font-weight': 700,
+            fill: 'var(--primary-foreground)'
+          });
+          numText.textContent = String(baseNum);
+          g.appendChild(numText);
+        } else if (effCat === 'hike') {
+          g.appendChild(svgElCreate('polygon', {
+            points: '0,-8.5 8,6.5 -8,6.5',
+            fill: 'var(--chart-3)',
+            stroke: 'var(--card)',
+            'stroke-width': 2,
+            'stroke-linejoin': 'round'
+          }));
+        } else if (effCat === 'alert') {
+          g.appendChild(svgElCreate('circle', {
+            cx: 0, cy: 0, r: 8,
+            fill: 'var(--warning)',
+            stroke: 'var(--card)',
+            'stroke-width': 2
+          }));
+          const bang = svgElCreate('text', {
+            x: 0, y: 4,
+            'text-anchor': 'middle',
+            'font-size': 12,
+            'font-weight': 700,
+            fill: 'var(--card)'
+          });
+          bang.textContent = '!';
+          g.appendChild(bang);
+        } else {
+          g.appendChild(svgElCreate('rect', {
+            x: -5.5, y: -5.5, width: 11, height: 11,
+            transform: 'rotate(45)',
+            fill: 'var(--chart-4)',
+            stroke: 'var(--card)',
+            'stroke-width': 1.8
+          }));
+        }
+
+        const showLabel = !p.labelOnHover || isSelected || isHovered || isZoomedNorth;
+        if (showLabel && (isActiveInVariant || isSelected || isHovered)) {
+          if (p.leader) {
+            const lx = x + p.dx + (p.anchor === 'end' ? 4 : -4);
+            const ly = y + p.dy - 3;
+            leadersLayer.appendChild(svgElCreate('line', {
+              x1: x, y1: y, x2: lx, y2: ly,
+              stroke: 'var(--muted-foreground)',
+              'stroke-width': 1.1,
+              'stroke-dasharray': '2 2',
+              opacity: opacity * 0.8
+            }));
+          }
+
+          const lblText = baseNum ? `${baseNum}. ${p.short}` : p.short;
+          const lbl = svgElCreate('text', {
+            x: p.dx,
+            y: p.dy,
+            'text-anchor': p.anchor,
+            'font-size': baseNum ? 13 : 12,
+            'font-weight': baseNum || isSelected ? 700 : 600,
+            fill: isSelected ? 'var(--primary)' : 'var(--foreground)',
+            class: 'svg-halo'
+          });
+          lbl.textContent = lblText;
+          g.appendChild(lbl);
+        }
+
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.selectedId = p.id;
+          renderMarkers();
+          renderDetailCard();
+          renderStopsList();
+        });
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            state.selectedId = p.id;
+            renderMarkers();
+            renderDetailCard();
+            renderStopsList();
+          }
+        });
+        g.addEventListener('mouseenter', () => {
+          state.hoveredId = p.id;
+          if (p.labelOnHover && !isSelected) renderMarkers();
+        });
+        g.addEventListener('mouseleave', () => {
+          if (state.hoveredId === p.id) {
+            state.hoveredId = null;
+            if (p.labelOnHover && !isSelected) renderMarkers();
+          }
+        });
+
+        markersLayer.appendChild(g);
+      });
+    }
+
+    function renderDetailCard() {
+      const p = POIS[state.selectedId] || POIS.yilan;
+      const baseNum = getBaseNumForPoi(p.id);
+      const baseObj = VARIANTS[state.variant].baseOrder.find(b => b.id === p.id);
+
+      let badgeHtml = '';
+      if (baseNum) {
+        badgeHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--chart-1)] text-[var(--primary-foreground)]">Base ${baseNum} &bull; ${baseObj.nights}</span>`;
+      } else if (p.category === 'hike') {
+        badgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[color-mix(in_srgb,var(--chart-3)_18%,var(--card))] text-[var(--foreground)] border border-[var(--chart-3)]">Hike &le;800 m</span>`;
+      } else if (p.category === 'alert') {
+        badgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[color-mix(in_srgb,var(--warning)_20%,var(--card))] text-[var(--foreground)] border border-[var(--warning)]">Road / Quake Alert</span>`;
+      } else {
+        badgeHtml = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">Highlight / Hub</span>`;
+      }
+
+      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+
+      let hikeBlock = '';
+      if (p.hike) {
+        hikeBlock = `
+          <div class="grid grid-cols-2 gap-2 p-2.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs">
+            <div><span class="text-[var(--muted-foreground)] block">Distance</span><strong class="text-[var(--foreground)]">${p.hike.distance}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">Elevation Gain</span><strong class="text-[var(--foreground)]">${p.hike.gain}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">Duration</span><strong class="text-[var(--foreground)]">${p.hike.duration}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] block">Difficulty / Permit</span><strong class="text-[var(--foreground)]">${p.hike.difficulty} &bull; ${p.hike.permit}</strong></div>
+          </div>
+        `;
+      }
+
+      let alertBlock = '';
+      if (p.alert) {
+        alertBlock = `
+          <div class="p-2.5 rounded-lg border border-[var(--warning)] bg-[color-mix(in_srgb,var(--warning)_12%,var(--card))] text-xs text-[var(--foreground)] leading-relaxed">
+            <strong class="block mb-0.5">Important Update:</strong>
+            ${p.alert}
+          </div>
+        `;
+      }
+
+      const tipsHtml = p.tips.map(t => `<li class="flex items-start gap-2"><span class="text-[var(--primary)] mt-1 leading-none">&bull;</span><span>${t}</span></li>`).join('');
+
+      detailCardEl.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            ${badgeHtml}
+            <h2 class="text-base font-bold text-[var(--foreground)] leading-snug pt-0.5">${p.name}</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">${p.subtitle}</p>
+          </div>
+          <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer"
+             class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+            Google Maps &nearr;
+          </a>
+        </div>
+
+        <div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5 pt-1 border-t border-[var(--card-border)]">
+          <span class="font-semibold text-[var(--foreground)]">Access:</span>
+          <span>${p.driveTime}</span>
+        </div>
+
+        ${hikeBlock}
+        ${alertBlock}
+
+        <ul class="space-y-1.5 text-xs text-[var(--foreground)] leading-relaxed">
+          ${tipsHtml}
+        </ul>
+      `;
+    }
+
+    function renderStopsList() {
+      const v = VARIANTS[state.variant];
+      stopsListEl.innerHTML = '';
+      v.stops.forEach(s => {
+        const isSelected = state.selectedId === s.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'w-full text-left px-2.5 py-2 rounded-lg border border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))] flex items-center justify-between gap-2 transition'
+          : 'w-full text-left px-2.5 py-2 rounded-lg border border-transparent hover:border-[var(--border)] hover:bg-[var(--sidebar)] flex items-center justify-between gap-2 transition';
+
+        const p = POIS[s.id];
+        let badge = '';
+        if (s.base) {
+          badge = `<span class="w-5 h-5 rounded-full bg-[var(--chart-1)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">${s.base}</span>`;
+        } else if (p.category === 'hike') {
+          badge = `<span class="w-5 h-5 rounded-full bg-[color-mix(in_srgb,var(--chart-3)_20%,var(--card))] text-[var(--foreground)] text-xs font-bold inline-flex items-center justify-center shrink-0">&Delta;</span>`;
+        } else if (p.category === 'alert') {
+          badge = `<span class="w-5 h-5 rounded-full bg-[var(--warning)] text-[var(--card)] text-xs font-bold inline-flex items-center justify-center shrink-0">!</span>`;
+        } else {
+          badge = `<span class="w-2.5 h-2.5 mx-[5px] rounded-sm rotate-45 bg-[var(--chart-4)] inline-block shrink-0"></span>`;
+        }
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            ${badge}
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-[var(--foreground)] truncate">${s.role}</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">${s.meta}</div>
+            </div>
+          </div>
+          <span class="text-xs text-[var(--muted-foreground)] shrink-0">&rsaquo;</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.selectedId = s.id;
+          renderMarkers();
+          renderDetailCard();
+          renderStopsList();
+        });
+        stopsListEl.appendChild(btn);
+      });
+    }
+
+    function applyViewBox() {
+      const { x, y, w, h } = state.viewBox;
+      svgEl.setAttribute('viewBox', `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+    }
+
+    function zoomAt(factor) {
+      const fullW = 560, fullH = 860;
+      const newW = Math.max(160, Math.min(fullW, state.viewBox.w * factor));
+      const newH = (newW / fullW) * fullH;
+      const cx = state.viewBox.x + state.viewBox.w / 2;
+      const cy = state.viewBox.y + state.viewBox.h / 2;
+      let nx = cx - newW / 2;
+      let ny = cy - newH / 2;
+      nx = Math.max(0, Math.min(fullW - newW, nx));
+      ny = Math.max(0, Math.min(fullH - newH, ny));
+      const crossedThreshold = (state.viewBox.w < 360) !== (newW < 360);
+      state.viewBox = { x: nx, y: ny, w: newW, h: newH };
+      applyViewBox();
+      if (crossedThreshold) renderMarkers();
+    }
+
+    document.getElementById('zoom-in').addEventListener('click', () => zoomAt(0.72));
+    document.getElementById('zoom-out').addEventListener('click', () => zoomAt(1.38));
+    document.getElementById('zoom-reset').addEventListener('click', () => {
+      state.viewBox = { x: 0, y: 0, w: 560, h: 860 };
+      applyViewBox();
+      renderMarkers();
+    });
+    document.getElementById('zoom-north').addEventListener('click', () => {
+      state.viewBox = { x: 255, y: 55, w: 265, h: 407 };
+      applyViewBox();
+      renderMarkers();
+    });
+
+    let dragStart = null;
+    svgEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('g[role="button"]')) return;
+      if (state.viewBox.w >= 559) return;
+      dragStart = { px: e.clientX, py: e.clientY, vx: state.viewBox.x, vy: state.viewBox.y };
+      svgEl.setPointerCapture(e.pointerId);
+    });
+    svgEl.addEventListener('pointermove', (e) => {
+      if (!dragStart) return;
+      const rect = svgEl.getBoundingClientRect();
+      const dx = ((dragStart.px - e.clientX) / rect.width) * state.viewBox.w;
+      const dy = ((dragStart.py - e.clientY) / rect.height) * state.viewBox.h;
+      state.viewBox.x = Math.max(0, Math.min(560 - state.viewBox.w, dragStart.vx + dx));
+      state.viewBox.y = Math.max(0, Math.min(860 - state.viewBox.h, dragStart.vy + dy));
+      applyViewBox();
+    });
+    svgEl.addEventListener('pointerup', () => { dragStart = null; });
+    svgEl.addEventListener('pointercancel', () => { dragStart = null; });
+
+    function renderAll() {
+      renderControls();
+      renderRoutes();
+      renderMarkers();
+      renderDetailCard();
+      renderStopsList();
+    }
+
+    renderPageNav();
+    renderCounties();
+    renderAll();
+  </script>
+</body>
+</html>
